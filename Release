@@ -1,0 +1,21 @@
+Origin: seitanmen's Repo
+Label: seitanmen's Repo
+Suite: stable
+Version: 1.0
+Codename: ios
+Date: Tue, 08 Dec 2026 22:51:39 GMT
+Architectures: iphoneos-arm iphoneos-arm64 iphoneos-arm64e
+Components: main
+Description: iMemEngn and other tools by seitanmen
+MD5Sum:
+ 25225915dab704168604fa64d2dae672 2795 Packages
+ 2b6ab476c720b54a11dbf38d660aecf3 750 Packages.gz
+ 927367204ff71ef8d08f2176a45f399a 942 Packages.bz2
+ f1dae95d1a2c18207801d6d87fd80aae 816 Packages.xz
+ 73c422980331a32f93c8a9cf59ac14bf 744 Packages.zst
+SHA256:
+ 3ffb78e4678d7e29998c5cfbbb050f49889c9418f29caf9852da99d57d97e917 2795 Packages
+ 72bf0f9aae8664cae6879e04de106a66e14d3f98e390bca3c826200ec5688226 750 Packages.gz
+ a55412835392357b5b13fa8a503d37d31aedd8e6e8d4eaed41c254c543890888 942 Packages.bz2
+ 84f025a83b1aafa7124287f046a86e137da1b8382c9b3f2e89a0b6364aba7695 816 Packages.xz
+ 9cc6a377f45c8e9bd7cef0ac92a3b03a7679b1d536b5f866351c95ce19ba3798 744 Packages.zst

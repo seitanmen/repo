@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>iMemEngn</title>
+<link rel="icon" href="../../CydiaIcon.png">
+<style>
+:root{color-scheme:dark;--bg:#0e0e11;--card:#1b1b20;--line:#2a2a31;
+--text:#f2f2f5;--dim:#9a9aa5;--accent:#FFAA1F}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);
+font:16px/1.55 -apple-system,BlinkMacSystemFont,"Hiragino Sans",sans-serif}
+main{max-width:720px;margin:0 auto;padding:32px 20px 64px}
+a{color:var(--accent)}
+.hero{display:flex;gap:18px;align-items:center;margin-bottom:24px}
+.hero img{width:84px;height:84px;border-radius:20px}
+h1{font-size:28px;margin:0}
+h2{font-size:18px;margin:32px 0 12px}
+.sub{color:var(--dim);margin:2px 0 0}
+.card{background:var(--card);border:1px solid var(--line);
+border-radius:16px;padding:16px 18px;margin:12px 0}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}
+.btn{display:inline-block;padding:10px 16px;border-radius:12px;
+background:var(--accent);color:#1a1200;font-weight:600;text-decoration:none}
+.btn.alt{background:var(--line);color:var(--text)}
+code{background:#000;border:1px solid var(--line);border-radius:8px;
+padding:2px 8px;font-size:14px;word-break:break-all}
+.pkg{display:flex;gap:14px;align-items:center;text-decoration:none;
+color:inherit}
+.pkg img{width:56px;height:56px;border-radius:13px}
+.pkg b{display:block}
+.pkg span{color:var(--dim);font-size:14px}
+.shots{display:flex;gap:12px;overflow-x:auto;padding-bottom:6px}
+.shots img{height:360px;border-radius:14px;border:1px solid var(--line)}
+ul{padding-left:20px}
+footer{color:var(--dim);font-size:13px;margin-top:40px}
+</style>
+</head>
+<body><main>
+
+<div class="hero"><img src="../../assets/imemengn.png" alt="">
+<div><h1>iMemEngn</h1>
+<p class="sub">In-app memory editor and game tools: search, pointers, cheat tables, IL2CPP, patches, speed, touch, Lua and location (beta)</p></div></div>
+<div class="shots"><img src="../../assets/screenshots/orb.jpg" alt="Floating button over a game" loading="lazy"><img src="../../assets/screenshots/memory.jpg" alt="Memory search" loading="lazy"><img src="../../assets/screenshots/speed.jpg" alt="Game speed" loading="lazy"><img src="../../assets/screenshots/tools.jpg" alt="Tools" loading="lazy"></div>
+<h2>Features</h2><div class="card"><ul><li>Memory search: exact / unknown / range / group, I8–F64, XOR (ObscuredInt-style), text and AoB</li><li>Pointer scanner, memory viewer, watchpoints (find what writes)</li><li>Cheat tables, offset patcher and ARM64 disassembler</li><li>IL2CPP class / field / method browser for Unity games</li><li>Game speed (Unity timeScale, display link, clock)</li><li>Touch record &amp; playback</li><li>Lua scripts with a GameGuardian-compatible gg.* API</li><li>Location spoofing with routes, map HUD and joystick</li><li>English and Japanese UI</li></ul></div>
+<h2>Notes</h2><div class="card"><p>Works inside the game&#x27;s own process. Anti-cheat evasion is not included; features the OS does not allow show &quot;not available&quot;.</p><p>Status: beta. Real-device testing is still in progress. Rootless is the main build; the rootful and roothide builds have not been tried on a device yet — please report issues.</p><p>Without a jailbreak, inject the dylib into the game&#x27;s IPA and re-sign it (e.g. with Sideloadly) instead of using this repo.</p></div>
+<h2>日本語</h2><div class="card"><p>ゲーム自身のプロセス内で動作します。アンチチート回避は含みません。OS が許可しない機能は「この環境では使えません」と表示されます。</p><p>ベータ版です。実機での確認はまだ途中です。rootless 版が主な対象で、rootful 版と roothide 版は実機でまだ一度も試していません。</p><p>非脱獄環境では、この repo ではなく dylib を IPA に同梱して再署名（Sideloadly など）してください。</p></div>
+<h2>Builds</h2><div class="card"><ul><li>iMemEngn (roothide) — <code>iphoneos-arm64e</code></li></ul>
+<p class="sub">Version 0.2.0 · Package <code>com.seitanmen.ninokuni00.imemengn.roothide</code></p></div>
+<h2>Changelog</h2><div class="card"><h3>0.2.0</h3><ul><li>First public release on this repo</li><li>Location spoofing, speed, touch, Lua and IL2CPP tools</li><li>English / Japanese localization</li></ul></div>
+
+<footer>seitanmen&#x27;s Repo · <a href="../../">Home</a></footer>
+</main></body>
+</html>

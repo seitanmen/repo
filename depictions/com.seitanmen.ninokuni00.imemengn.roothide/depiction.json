@@ -1,0 +1,101 @@
+{
+  "minVersion": "0.1",
+  "class": "DepictionTabView",
+  "tintColor": "#FFAA1F",
+  "headerImage": "https://seitanmen.github.io/repo/assets/header.png",
+  "tabs": [
+    {
+      "tabname": "Details",
+      "class": "DepictionStackView",
+      "tintColor": "#FFAA1F",
+      "views": [
+        {
+          "class": "DepictionSubheaderView",
+          "title": "Features",
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- Memory search: exact / unknown / range / group, I8–F64, XOR (ObscuredInt-style), text and AoB\n- Pointer scanner, memory viewer, watchpoints (find what writes)\n- Cheat tables, offset patcher and ARM64 disassembler\n- IL2CPP class / field / method browser for Unity games\n- Game speed (Unity timeScale, display link, clock)\n- Touch record & playback\n- Lua scripts with a GameGuardian-compatible gg.* API\n- Location spoofing with routes, map HUD and joystick\n- English and Japanese UI",
+          "tintColor": "#FFAA1F"
+        },
+        {
+          "class": "DepictionScreenshotsView",
+          "itemCornerRadius": 12,
+          "itemSize": "{160, 284}",
+          "screenshots": [
+            {
+              "url": "https://seitanmen.github.io/repo/assets/screenshots/orb.jpg",
+              "accessibilityText": "Floating button over a game"
+            },
+            {
+              "url": "https://seitanmen.github.io/repo/assets/screenshots/memory.jpg",
+              "accessibilityText": "Memory search"
+            },
+            {
+              "url": "https://seitanmen.github.io/repo/assets/screenshots/speed.jpg",
+              "accessibilityText": "Game speed"
+            },
+            {
+              "url": "https://seitanmen.github.io/repo/assets/screenshots/tools.jpg",
+              "accessibilityText": "Tools"
+            }
+          ]
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "Works inside the game's own process. Anti-cheat evasion is not included; features the OS does not allow show \"not available\".\n\n**Status:** beta. Real-device testing is still in progress. Rootless is the main build; the rootful and roothide builds have not been tried on a device yet — please report issues.\n\nWithout a jailbreak, inject the dylib into the game's IPA and re-sign it (e.g. with Sideloadly) instead of using this repo.",
+          "tintColor": "#FFAA1F"
+        },
+        {
+          "class": "DepictionSubheaderView",
+          "title": "日本語",
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "ゲーム自身のプロセス内で動作します。アンチチート回避は含みません。OS が許可しない機能は「この環境では使えません」と表示されます。\n\nベータ版です。実機での確認はまだ途中です。rootless 版が主な対象で、rootful 版と roothide 版は実機でまだ一度も試していません。\n\n非脱獄環境では、この repo ではなく dylib を IPA に同梱して再署名（Sideloadly など）してください。",
+          "tintColor": "#FFAA1F"
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionTableTextView",
+          "title": "Version",
+          "text": "0.2.0"
+        },
+        {
+          "class": "DepictionTableTextView",
+          "title": "Builds",
+          "text": "iphoneos-arm64e"
+        },
+        {
+          "class": "DepictionTableTextView",
+          "title": "Developer",
+          "text": "seitanmen"
+        }
+      ]
+    },
+    {
+      "tabname": "Changelog",
+      "class": "DepictionStackView",
+      "tintColor": "#FFAA1F",
+      "views": [
+        {
+          "class": "DepictionSubheaderView",
+          "title": "0.2.0",
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- First public release on this repo\n- Location spoofing, speed, touch, Lua and IL2CPP tools\n- English / Japanese localization",
+          "tintColor": "#FFAA1F"
+        }
+      ]
+    }
+  ]
+}
