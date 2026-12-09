@@ -60,30 +60,32 @@ IME_SHOTS = [
 IME_NOTE = (
     "Works inside the game's own process. Anti-cheat evasion is not "
     "included; features the OS does not allow show \"not available\".\n\n"
-    "**Status:** beta. Real-device testing is still in progress. Rootless "
-    "is the main build. The roothide build installs with Irisin on iOS 27; "
-    "the rootful build has not been tried on a device yet. Please report "
+    "**Status:** beta. Jailbroken iOS 16 and later: the rootless build is "
+    "the main one, with a roothide build too. The rootful build for older "
+    "iOS versions has not been tested on a device yet. Please report "
     "issues.\n\n"
-    "Without a jailbreak, inject the dylib into the game's IPA and "
-    "re-sign it (e.g. with Sideloadly) instead of using this repo."
+    "Without a jailbreak, iMemEngn works up to the latest iOS: inject it "
+    "into the game's IPA with Sideloadly, LiveContainer, Feather, eSign or "
+    "a similar tool, and it runs only inside that game. Guides: "
+    "https://seitanmen.github.io/repo/#no-jailbreak"
 )
 IME_NOTE_JA = (
     "ゲーム自身のプロセス内で動作します。アンチチート回避は含みません。"
     "OS が許可しない機能は「この環境では使えません」と表示されます。\n\n"
-    "ベータ版です。実機での確認はまだ途中です。rootless 版が主な対象です。"
-    "roothide 版は iOS 27 の Irisin でインストールを確認、rootful 版は実機で"
-    "まだ試していません。\n\n"
-    "非脱獄環境では、この repo ではなく dylib を IPA に同梱して再署名"
-    "（Sideloadly など）してください。"
+    "ベータ版です。脱獄環境は iOS 16 以降が対象で、rootless 版が主な対象、"
+    "roothide 版もあります。古い iOS 向けの rootful 版は実機での動作が未確認です。\n\n"
+    "非脱獄環境では最新の iOS まで使えます。Sideloadly・LiveContainer・Feather・"
+    "eSign などでゲームの IPA に注入すると、そのゲームの中だけで動作します。"
+    "手順: https://seitanmen.github.io/repo/#no-jailbreak"
 )
 
 PACKAGES_META = {
-    "com.seitanmen.ninokuni00.imemengn": {
+    "com.seitanmen.imemengn": {
         "features": IME_FEATURES, "changelog": IME_CHANGELOG,
         "shots": IME_SHOTS, "note": IME_NOTE, "note_ja": IME_NOTE_JA,
         "icon": "assets/imemengn.png",
     },
-    "com.seitanmen.ninokuni00.imemengn.roothide": {
+    "com.seitanmen.imemengn.roothide": {
         "features": IME_FEATURES,
         "changelog": [("0.2.0-1", [
             "Fix the install location: files now go to the roothide jbroot's "

@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>iMemEngn — a memory editor that runs inside your game</title>
-<meta name="description" content="iMemEngn is an in-app memory editor and game toolkit for iOS: search values, narrow them down, rewrite them, change game speed and browse Unity IL2CPP classes.">
+<title>iMemEngn — an in-game memory editor for iOS</title>
+<meta name="description" content="iMemEngn is a memory editor that runs inside iOS games. Search, refine and change values, change the game speed and browse Unity IL2CPP classes. Jailbroken iOS 16 and later, or any recent iOS without a jailbreak by IPA injection.">
 <meta name="theme-color" content="#E9ECF0">
 <link rel="icon" href="CydiaIcon.png">
 <link rel="apple-touch-icon" href="CydiaIcon.png">
@@ -58,62 +58,65 @@
 
   <div class="steps">
     <article class="step step-hero" data-shot="01-game" data-readout="1,260" data-caption="gold">
-      <h1 data-i18n="heroTitle">Change the numbers your game keeps.</h1>
-      <p class="lead" data-i18n="heroLead">iMemEngn is a memory editor that runs inside the game you are playing. Find a value, narrow it down and rewrite it without leaving the game.</p>
+      <h1 data-i18n="heroTitle">Change the values stored in your game.</h1>
+      <p class="lead" data-i18n="heroLead">iMemEngn is a memory editor that runs inside the game. Search for a value, refine the results and change it without leaving the game.</p>
+      <dl class="ways">
+        <div><dt data-i18n="wayJbName">Jailbroken</dt><dd data-i18n="wayJb">iOS 16 and later. Install from this repo.</dd></div>
+        <div><dt data-i18n="wayIpaName">No jailbreak</dt><dd data-i18n="wayIpa">Up to the latest iOS. Inject it into a game's IPA; it runs only inside that game.</dd></div>
+      </dl>
       <div class="actions">
-        <a class="btn" href="sileo://source/https://seitanmen.github.io/repo/" data-i18n="addSileo">Add to Sileo</a>
-        <a class="btn btn-quiet" href="#install" data-i18n="otherWays">Other ways to install</a>
+        <a class="btn" href="#install" data-i18n="howInstall">How to install</a>
       </div>
-      <p class="fine" data-i18n="heroFine">Beta. Shown on iOS 27 with iME Arena, a small game made for trying it out.</p>
+      <p class="fine" data-i18n="heroFine">Beta. The screens show iME Arena, a demo game built for testing iMemEngn.</p>
     </article>
 
     <article class="step" data-shot="02-search" data-readout="1260" data-caption="search">
       <p class="seq" aria-hidden="true">1/3</p>
-      <h2 data-i18n="s1Title">Search for the number you see.</h2>
-      <p data-i18n="s1Body">The game shows 1,260 gold. Type 1260 and search. iMemEngn looks through the game's memory for 8 to 64-bit integers, floats, text, byte patterns, and values a game hides with XOR.</p>
+      <h2 data-i18n="s1Title">Search for a value you can see.</h2>
+      <p data-i18n="s1Body">The game shows 1,260 gold. Enter 1260 and search. iMemEngn scans the game's memory for 8- to 64-bit integers, floating-point numbers, strings, byte patterns and XOR-encoded values.</p>
     </article>
 
     <article class="step" data-shot="03-results" data-readout="11" data-caption="matches">
       <p class="seq" aria-hidden="true">2/3</p>
-      <h2 data-i18n="s2Title">Play a little, then narrow it down.</h2>
-      <p data-i18n="s2Body">The first search finds every 1260 in memory. Win a fight and the gold becomes 1,284. Refine with the new number and the eleven matches drop to one.</p>
+      <h2 data-i18n="s2Title">Play, then refine the search.</h2>
+      <p data-i18n="s2Body">The first search finds every 1260 in memory. Win a battle and your gold goes up to 1,284. Search again with the new value and the 11 results narrow down to one.</p>
     </article>
 
     <article class="step" data-shot="04-refined" data-readout="1" data-caption="match">
       <h2 class="sr-only" data-i18n="s2bTitle">One match left</h2>
-      <p data-i18n="s2bBody">One address is left. Results refresh twice a second, so you can watch it change as you play.</p>
+      <p data-i18n="s2bBody">Only one address remains. Results update twice a second, so you can watch the value change as you play.</p>
     </article>
 
     <article class="step" data-shot="05-edit" data-readout="50,000" data-caption="new value">
       <p class="seq" aria-hidden="true">3/3</p>
-      <h2 data-i18n="s3Title">Rewrite it.</h2>
-      <p data-i18n="s3Body">Tap the result, type the new value and write it. Freeze holds it in place, or keeps it at or above a value you choose.</p>
+      <h2 data-i18n="s3Title">Change the value.</h2>
+      <p data-i18n="s3Body">Tap the result, enter a new value and tap Write. Freeze keeps the value fixed, or stops it from dropping below a value you set.</p>
     </article>
 
     <article class="step" data-shot="06-after" data-readout="50,000" data-caption="gold">
-      <h2 class="sr-only" data-i18n="s3bTitle">The game uses the new value</h2>
-      <p data-i18n="s3bBody">Close the panel and the game is already counting from 50,000.</p>
+      <h2 class="sr-only" data-i18n="s3bTitle">The change shows up in the game</h2>
+      <p data-i18n="s3bBody">Close the panel and your gold is now 50,000.</p>
     </article>
 
     <article class="step" data-shot="07-speed" data-readout="10×" data-caption="speed">
-      <h2 data-i18n="s4Title">Play at another speed.</h2>
-      <p data-i18n="s4Body">Anything from 0.25× to 10×. In Unity games iMemEngn changes the game's own time scale. Other games are sped up through display timing or the clock.</p>
+      <h2 data-i18n="s4Title">Change the game speed.</h2>
+      <p data-i18n="s4Body">Anywhere from 0.25× to 10×. In Unity games iMemEngn changes the game's time scale. Other games are sped up through display timing or the system clock.</p>
     </article>
 
     <article class="step" data-shot="09-il2cpp" data-readout="+0x28" data-caption="PlayerData.gold">
-      <h2 data-i18n="s5Title">See how a Unity game is put together.</h2>
-      <p data-i18n="s5Body">The IL2CPP browser lists a game's classes with each field's name, type and offset, then finds the live objects. Here, gold sits 0x28 bytes into PlayerData.</p>
+      <h2 data-i18n="s5Title">Look inside Unity games.</h2>
+      <p data-i18n="s5Body">The IL2CPP browser lists a game's classes with each field's name, type and offset, and finds live instances. Here, the gold field is at offset 0x28 in PlayerData.</p>
     </article>
 
     <article class="step" data-shot="08-tools" data-readout="gg.*" data-caption="Lua">
-      <h2 data-i18n="s6Title">And the rest of the toolbox.</h2>
+      <h2 data-i18n="s6Title">More tools.</h2>
       <ul class="toolbox">
-        <li data-i18n="t1">Pointer scans, so a value can be found again after the game restarts</li>
-        <li data-i18n="t2">Watchpoints that show which code writes a value</li>
+        <li data-i18n="t1">Pointer scans to find a value again after the game restarts</li>
+        <li data-i18n="t2">Watchpoints that show which code writes to an address</li>
         <li data-i18n="t3">Cheat tables, an offset patcher and an ARM64 disassembler</li>
-        <li data-i18n="t4">Lua scripts that understand GameGuardian's gg.* functions</li>
+        <li data-i18n="t4">Lua scripting with support for GameGuardian's gg.* API</li>
         <li data-i18n="t5">Touch recording and playback</li>
-        <li data-i18n="t6">Location spoofing with routes, walking speeds and a joystick</li>
+        <li data-i18n="t6">Location spoofing with routes, adjustable movement speed and a joystick</li>
       </ul>
     </article>
   </div>
@@ -122,9 +125,10 @@
 <section class="install" id="install" aria-labelledby="install-title">
   <h2 id="install-title" data-i18n="installTitle">Install</h2>
   <div class="install-grid">
-    <div class="way">
-      <h3 data-i18n="jbTitle">On a jailbroken device</h3>
-      <p data-i18n="jbBody">Add this source to Sileo, Zebra, Irisin or another package manager, then install iMemEngn. It works in the apps you pick in Settings.</p>
+    <div class="way" id="jailbroken">
+      <h3 data-i18n="jbTitle">Jailbroken devices</h3>
+      <p class="req" data-i18n="jbReq">iOS 16 and later</p>
+      <p data-i18n="jbBody">Add this repo to Sileo, Zebra or another package manager and install iMemEngn. Then turn it on in Settings for the apps you want to use it in.</p>
       <div class="source">
         <code id="source-url">https://seitanmen.github.io/repo/</code>
         <button type="button" class="btn btn-quiet btn-small" id="copy" data-i18n="copy">Copy</button>
@@ -135,27 +139,42 @@
         <a class="btn btn-quiet" href="zbra://sources/add/https://seitanmen.github.io/repo/" data-i18n="addZebra">Add to Zebra</a>
       </div>
       <table class="builds">
-        <caption class="sr-only" data-i18n="buildsCaption">Builds and how far each has been tested</caption>
-        <thead><tr><th scope="col" data-i18n="colBuild">Build</th><th scope="col" data-i18n="colStatus">Status</th></tr></thead>
+        <caption class="sr-only" data-i18n="buildsCaption">Builds</caption>
+        <thead><tr><th scope="col" data-i18n="colBuild">Build</th><th scope="col" data-i18n="colStatus">For</th></tr></thead>
         <tbody>
-          <tr><th scope="row">rootless</th><td data-i18n="stRootless">Main build</td></tr>
-          <tr><th scope="row">roothide</th><td data-i18n="stRoothide">Installs on iOS 27 with Irisin</td></tr>
-          <tr><th scope="row">rootful</th><td data-i18n="stRootful">Not yet tried on a device</td></tr>
+          <tr><th scope="row">rootless</th><td data-i18n="stRootless">rootless jailbreaks (main build)</td></tr>
+          <tr><th scope="row">roothide</th><td data-i18n="stRoothide">roothide jailbreaks</td></tr>
+          <tr><th scope="row">rootful</th><td data-i18n="stRootful">Older iOS versions*</td></tr>
         </tbody>
       </table>
+      <p class="fine" data-i18n="buildsNote">* Not yet tested on a device.</p>
     </div>
-    <div class="way">
+    <div class="way" id="no-jailbreak">
       <h3 data-i18n="ipaTitle">Without a jailbreak</h3>
-      <p data-i18n="ipaBody">Put iMemEngn.dylib into the game's IPA and re-sign it with Sideloadly or a similar tool. It then runs inside that one game. The screens on this page were made this way.</p>
-      <p class="fine" data-i18n="ipaFine">The IPA build of the dylib is not published yet.</p>
+      <p class="req" data-i18n="ipaReq">Up to the latest iOS</p>
+      <p data-i18n="ipaBody">Inject iMemEngn into a game's IPA with the signing tool you prefer, then install the game. iMemEngn runs only inside that game, not system-wide or in other apps.</p>
+      <h4 data-i18n="dlTitle">Files for injection</h4>
+      <ul class="files">
+        <li><a href="downloads/iMemEngn-0.2.0-inject.deb" download>iMemEngn-0.2.0-inject.deb</a> <span data-i18n="dlDeb">for Sideloadly, Feather and eSign</span></li>
+        <li><a href="downloads/iMemEngn-0.2.0.dylib" download>iMemEngn-0.2.0.dylib</a> <span data-i18n="dlDylib">for LiveContainer</span></li>
+      </ul>
+      <h4 data-i18n="guidesTitle">Step-by-step guides</h4>
+      <ul class="guides">
+        <li><a href="guides/sideloadly/">Sideloadly</a> <span data-i18n="gSideloadly">on a Windows PC or Mac</span></li>
+        <li><a href="guides/livecontainer/">LiveContainer</a> <span data-i18n="gOnDevice">on iPhone</span></li>
+        <li><a href="guides/feather/">Feather</a> <span data-i18n="gOnDevice">on iPhone</span></li>
+        <li><a href="guides/esign/">eSign</a> <span data-i18n="gOnDevice">on iPhone</span></li>
+      </ul>
+      <p class="fine" data-i18n="ipaShots">The screens on this page were taken with iMemEngn injected this way.</p>
     </div>
   </div>
   <div class="notes">
     <h3 data-i18n="notesTitle">Before you use it</h3>
     <ul>
-      <li data-i18n="n1">iMemEngn does not get around anti-cheat. Online games can ban accounts for edited values.</li>
-      <li data-i18n="n2">When iOS does not allow something, iMemEngn says so instead of working around it.</li>
-      <li data-i18n="n3">It is beta software. Please report problems.</li>
+      <li data-i18n="n1">iMemEngn does not bypass anti-cheat. Changing values in online games can get your account banned.</li>
+      <li data-i18n="n2">When iOS does not allow something, iMemEngn tells you instead of working around it.</li>
+      <li data-i18n="n4">Some features may not be available, depending on the iOS version, the app and how iMemEngn was installed.</li>
+      <li data-i18n="n3">iMemEngn is beta software. Please report any problems.</li>
     </ul>
   </div>
 </section>
@@ -163,7 +182,7 @@
 
 <footer class="foot">
   <a href="list/" data-i18n="fPackages">All packages</a>
-  <a href="depictions/com.seitanmen.ninokuni00.imemengn/" data-i18n="fDetails">Package details and changelog</a>
+  <a href="depictions/com.seitanmen.imemengn/" data-i18n="fDetails">Package details and changelog</a>
   <a href="https://github.com/seitanmen/repo">GitHub</a>
 </footer>
 

@@ -1,0 +1,52 @@
+/* Step-by-step injection guides. Builds on site.css (tokens, nav, buttons). */
+.guide { max-width: 62rem; margin: 0 auto; padding: clamp(2.5rem, 6vw, 4.5rem) clamp(1rem, 5vw, 3rem) 5rem; }
+.guide .crumb { font-size: .9375rem; margin: 0 0 1.5rem; }
+.guide h1 { font-size: clamp(2.2rem, 4.6vw, 3.4rem); }
+.guide .lead { font-size: 1.2rem; color: var(--slate); max-width: 38em; margin: 1rem 0 0; }
+.guide h2 { font-size: clamp(1.5rem, 2.6vw, 2rem); margin: 3.5rem 0 1rem; }
+
+.needs { margin: 0; padding: 0; list-style: none; max-width: 44rem; }
+.needs li { padding: .8rem 0; border-top: 1px solid var(--rule); }
+.needs li:last-child { border-bottom: 1px solid var(--rule); }
+.needs strong { color: var(--ink); }
+.needs code, .step-text code { font: 500 .95em var(--mono); }
+
+.callout {
+  max-width: 44rem; margin: 1.5rem 0 0; padding: 1rem 1.2rem; border-radius: 14px;
+  background: var(--paper-deep); color: var(--ink); font-size: 1rem;
+}
+
+.steps-list { list-style: none; margin: 0; padding: 0; counter-reset: step; }
+.steps-list > li {
+  counter-increment: step;
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 300px); gap: clamp(1.5rem, 5vw, 4rem);
+  align-items: center; padding: 2.5rem 0; border-top: 1px solid var(--rule);
+}
+.step-text h3 { font-size: 1.35rem; letter-spacing: -0.01em; margin: 0 0 .6rem; }
+.step-text h3::before {
+  content: counter(step); display: inline-grid; place-items: center;
+  width: 2rem; height: 2rem; margin-right: .7rem; border-radius: 50%;
+  background: var(--amber); color: var(--ink); font-size: 1rem; font-weight: 700; vertical-align: .1em;
+}
+.step-text p { margin: .5rem 0 0; color: var(--slate); max-width: 34em; }
+.step-text ol { margin: .6rem 0 0; padding-left: 1.2rem; color: var(--slate); }
+.shot-frame {
+  margin: 0; justify-self: center; width: 100%; max-width: 300px;
+  padding: 7px; border-radius: 42px; background: var(--titanium);
+  box-shadow: 0 24px 50px -24px rgba(20, 25, 34, .5);
+}
+.shot-frame img { width: 100%; height: auto; border-radius: 35px; }
+.wide-frame { max-width: 100%; padding: 0; border-radius: 12px; background: none; }
+.wide-frame img { border-radius: 12px; border: 1px solid var(--rule); }
+.steps-list > li.wide { grid-template-columns: minmax(0, 1fr); }
+.steps-list > li.wide .wide-frame { max-width: 40rem; justify-self: start; }
+.steps-list > li.desk { grid-template-columns: minmax(0, 1fr) minmax(0, 420px); }
+
+.guide-foot { margin-top: 3rem; color: var(--slate); font-size: .9375rem; }
+.other-guides { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1rem; }
+
+@media (max-width: 720px) {
+  .steps-list > li, .steps-list > li.desk { grid-template-columns: minmax(0, 1fr); }
+  .shot-frame { max-width: 260px; }
+  .shot-frame.wide-frame { max-width: 100%; }
+}

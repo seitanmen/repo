@@ -123,6 +123,13 @@ html:lang(ja) h2 { letter-spacing: 0; line-height: 1.25; }
 .toolbox li { padding: .7rem 0; border-top: 1px solid var(--rule); }
 .toolbox li:last-child { border-bottom: 1px solid var(--rule); }
 
+/* The two ways to run it, right under the lead */
+.ways { margin: 1.6rem 0 0; display: grid; gap: .7rem; max-width: 30rem; }
+.ways > div { display: grid; grid-template-columns: 8.5rem 1fr; gap: 1rem; padding-top: .7rem; border-top: 1px solid var(--rule); }
+.ways dt { font-weight: 650; color: var(--ink); }
+.ways dd { margin: 0; color: var(--slate); font-size: 1rem; line-height: 1.55; }
+html:lang(ja) .ways > div { grid-template-columns: 6rem 1fr; }
+
 /* The readout: the value of the moment, huge and quiet behind the phone */
 .readout {
   position: absolute; inset: 0;
@@ -209,6 +216,17 @@ html:lang(ja) h2 { letter-spacing: 0; line-height: 1.25; }
 }
 .source code { font: 500 .95rem/1.4 var(--mono); color: #fff; flex: 1; overflow-wrap: anywhere; }
 .install .copy-status { margin-top: .6rem; min-height: 1.4em; font-size: .875rem; color: #B7BECA; }
+.install .req {
+  display: inline-block; margin: 0 0 1rem; padding: .25rem .75rem; border-radius: 999px;
+  background: var(--amber); color: var(--ink); font-weight: 650; font-size: .9375rem;
+}
+.install h4 { margin: 2rem 0 .6rem; color: #fff; font-size: 1rem; font-weight: 650; }
+.files, .guides { margin: 0; padding: 0; list-style: none; max-width: 30rem; }
+.files li, .guides li { padding: .7rem 0; border-bottom: 1px solid #2E3542; color: #B7BECA; font-size: 1rem; }
+.files li:first-child, .guides li:first-child { border-top: 1px solid #2E3542; }
+.files a { font: 500 .95rem var(--mono); }
+.guides a { font-weight: 650; }
+.files span, .guides span { margin-left: .5rem; }
 .builds { margin-top: 2rem; border-collapse: collapse; width: 100%; max-width: 30rem; font-size: 1rem; }
 .builds th, .builds td { text-align: left; padding: .7rem 0; border-bottom: 1px solid #2E3542; }
 .builds thead th { color: #8F98A6; font-weight: 500; font-size: .875rem; }

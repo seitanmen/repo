@@ -1,4 +1,4 @@
-Package: com.seitanmen.ninokuni00.imemengn.roothide
+Package: com.seitanmen.imemengn.roothide
 Name: iMemEngn (roothide)
 Version: 0.2.0-1
 Architecture: iphoneos-arm64e
@@ -8,17 +8,17 @@ Maintainer: seitanmen
 Author: seitanmen
 Description: In-app memory editor and game tools: search, pointers, cheat tables, IL2CPP, patches, speed, touch, Lua and location (beta)
 Homepage: https://seitanmen.github.io/repo/
-Depiction: https://seitanmen.github.io/repo/depictions/com.seitanmen.ninokuni00.imemengn.roothide/
-SileoDepiction: https://seitanmen.github.io/repo/depictions/com.seitanmen.ninokuni00.imemengn.roothide/depiction.json
+Depiction: https://seitanmen.github.io/repo/depictions/com.seitanmen.imemengn.roothide/
+SileoDepiction: https://seitanmen.github.io/repo/depictions/com.seitanmen.imemengn.roothide/depiction.json
 Icon: https://seitanmen.github.io/repo/assets/imemengn.png
 Installed-Size: 2219
-Filename: debs/com.seitanmen.ninokuni00.imemengn.roothide_0.2.0-1_iphoneos-arm64e.deb
-Size: 808690
-MD5sum: 8ec61aed0849b548947cd3312daad42a
-SHA1: fbd89b48e18cf400fd197c7bc964292b8faf6e26
-SHA256: 8de0a54161467bc8dc75149fba175344cf8437620dfd0cb3d29eb85728f3aae2
+Filename: debs/com.seitanmen.imemengn.roothide_0.2.0-1_iphoneos-arm64e.deb
+Size: 808634
+MD5sum: 79bbc27d1df5512acd29dd9d4ebe3e7d
+SHA1: 8cbd06414527d058d12075b31a4f54e80fea595d
+SHA256: 6ce99d77517102e405c09cc68071e88b21f4a4544316a8959714a9279679625a
 
-Package: com.seitanmen.ninokuni00.imemengn
+Package: com.seitanmen.imemengn
 Name: iMemEngn (rootful)
 Version: 0.2.0
 Architecture: iphoneos-arm
@@ -28,17 +28,17 @@ Maintainer: seitanmen
 Author: seitanmen
 Description: In-app memory editor and game tools: search, pointers, cheat tables, IL2CPP, patches, speed, touch, Lua and location (beta)
 Homepage: https://seitanmen.github.io/repo/
-Depiction: https://seitanmen.github.io/repo/depictions/com.seitanmen.ninokuni00.imemengn/
-SileoDepiction: https://seitanmen.github.io/repo/depictions/com.seitanmen.ninokuni00.imemengn/depiction.json
+Depiction: https://seitanmen.github.io/repo/depictions/com.seitanmen.imemengn/
+SileoDepiction: https://seitanmen.github.io/repo/depictions/com.seitanmen.imemengn/depiction.json
 Icon: https://seitanmen.github.io/repo/assets/imemengn.png
 Installed-Size: 2219
-Filename: debs/com.seitanmen.ninokuni00.imemengn_0.2.0_iphoneos-arm.deb
-Size: 808684
-MD5sum: 468b7fc1f36838956fae5583ffbf02d9
-SHA1: 70832b8cc2659a6359bec7ae6a3052a7278af9b3
-SHA256: a83fe7b63a969725aa4581db7bbd59f10cbda55bbe55f0d4341c5b2f3954de52
+Filename: debs/com.seitanmen.imemengn_0.2.0_iphoneos-arm.deb
+Size: 808630
+MD5sum: 623d04fac09d62639e566edb078a8dd7
+SHA1: 01e9648e75da3a3b42dcf97b63b3130a26ff9bc9
+SHA256: 2172d24e0b731005d5a55a10c13ecadeb5c517302bf890664f83b72e8bc645b7
 
-Package: com.seitanmen.ninokuni00.imemengn
+Package: com.seitanmen.imemengn
 Name: iMemEngn (rootless)
 Version: 0.2.0
 Architecture: iphoneos-arm64
@@ -48,12 +48,12 @@ Maintainer: seitanmen
 Author: seitanmen
 Description: In-app memory editor and game tools: search, pointers, cheat tables, IL2CPP, patches, speed, touch, Lua and location (beta)
 Homepage: https://seitanmen.github.io/repo/
-Depiction: https://seitanmen.github.io/repo/depictions/com.seitanmen.ninokuni00.imemengn/
-SileoDepiction: https://seitanmen.github.io/repo/depictions/com.seitanmen.ninokuni00.imemengn/depiction.json
+Depiction: https://seitanmen.github.io/repo/depictions/com.seitanmen.imemengn/
+SileoDepiction: https://seitanmen.github.io/repo/depictions/com.seitanmen.imemengn/depiction.json
 Icon: https://seitanmen.github.io/repo/assets/imemengn.png
 Installed-Size: 2219
-Filename: debs/com.seitanmen.ninokuni00.imemengn_0.2.0_iphoneos-arm64.deb
-Size: 808740
-MD5sum: d9fc8b17a471d4342e718c7474936a6c
-SHA1: 895414908554bb1964fb708c5215d047e913ad81
-SHA256: c0604efcfccd3df422305f7ed87290a1b111817da702cfb0f124c9fdee212063
+Filename: debs/com.seitanmen.imemengn_0.2.0_iphoneos-arm64.deb
+Size: 808692
+MD5sum: e4b6dcaa23ae7b8a4fcffb76542ecd60
+SHA1: 13d66d1f91d13545940881d38292562c9c84b403
+SHA256: d23893f652e303fac40dc824a410dfc476e1da4925df2e2066f21f39c1364092

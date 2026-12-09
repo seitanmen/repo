@@ -47,7 +47,7 @@
         },
         {
           "class": "DepictionMarkdownView",
-          "markdown": "Works inside the game's own process. Anti-cheat evasion is not included; features the OS does not allow show \"not available\".\n\n**Status:** beta. Real-device testing is still in progress. Rootless is the main build. The roothide build installs with Irisin on iOS 27; the rootful build has not been tried on a device yet. Please report issues.\n\nWithout a jailbreak, inject the dylib into the game's IPA and re-sign it (e.g. with Sideloadly) instead of using this repo.",
+          "markdown": "Works inside the game's own process. Anti-cheat evasion is not included; features the OS does not allow show \"not available\".\n\n**Status:** beta. Jailbroken iOS 16 and later: the rootless build is the main one, with a roothide build too. The rootful build for older iOS versions has not been tested on a device yet. Please report issues.\n\nWithout a jailbreak, iMemEngn works up to the latest iOS: inject it into the game's IPA with Sideloadly, LiveContainer, Feather, eSign or a similar tool, and it runs only inside that game. Guides: https://seitanmen.github.io/repo/#no-jailbreak",
           "tintColor": "#FFAA1F"
         },
         {
@@ -57,7 +57,7 @@
         },
         {
           "class": "DepictionMarkdownView",
-          "markdown": "ゲーム自身のプロセス内で動作します。アンチチート回避は含みません。OS が許可しない機能は「この環境では使えません」と表示されます。\n\nベータ版です。実機での確認はまだ途中です。rootless 版が主な対象です。roothide 版は iOS 27 の Irisin でインストールを確認、rootful 版は実機でまだ試していません。\n\n非脱獄環境では、この repo ではなく dylib を IPA に同梱して再署名（Sideloadly など）してください。",
+          "markdown": "ゲーム自身のプロセス内で動作します。アンチチート回避は含みません。OS が許可しない機能は「この環境では使えません」と表示されます。\n\nベータ版です。脱獄環境は iOS 16 以降が対象で、rootless 版が主な対象、roothide 版もあります。古い iOS 向けの rootful 版は実機での動作が未確認です。\n\n非脱獄環境では最新の iOS まで使えます。Sideloadly・LiveContainer・Feather・eSign などでゲームの IPA に注入すると、そのゲームの中だけで動作します。手順: https://seitanmen.github.io/repo/#no-jailbreak",
           "tintColor": "#FFAA1F"
         },
         {
@@ -66,12 +66,12 @@
         {
           "class": "DepictionTableTextView",
           "title": "Version",
-          "text": "0.2.0"
+          "text": "0.2.0-1"
         },
         {
           "class": "DepictionTableTextView",
           "title": "Builds",
-          "text": "iphoneos-arm, iphoneos-arm64"
+          "text": "iphoneos-arm64e"
         },
         {
           "class": "DepictionTableTextView",
@@ -85,6 +85,16 @@
       "class": "DepictionStackView",
       "tintColor": "#FFAA1F",
       "views": [
+        {
+          "class": "DepictionSubheaderView",
+          "title": "0.2.0-1",
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- Fix the install location: files now go to the roothide jbroot's Library folders, so the tweak and its settings load",
+          "tintColor": "#FFAA1F"
+        },
         {
           "class": "DepictionSubheaderView",
           "title": "0.2.0",
