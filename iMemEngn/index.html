@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>iMemEngn — an in-game memory editor for iOS</title>
-<meta name="description" content="iMemEngn is a memory editor that runs inside iOS games. Search, refine and change values, change the game speed and browse Unity IL2CPP classes. Jailbroken iOS 16 and later, or any recent iOS without a jailbreak by IPA injection.">
+<meta name="description" content="iMemEngn is a memory editor that runs inside iOS games. Search, refine and change values, change the game speed and browse Unity IL2CPP classes. Jailbroken iOS 16 and later, or non-jailbroken devices by IPA injection, compatible with the latest iOS versions.">
 <meta name="theme-color" content="#E9ECF0">
 <link rel="icon" href="../CydiaIcon.png">
 <link rel="apple-touch-icon" href="../CydiaIcon.png">
@@ -72,13 +72,13 @@
       <h1 data-i18n="heroTitle">Change the values stored in your game.</h1>
       <p class="lead" data-i18n="heroLead">iMemEngn is a memory editor that runs inside the game. Search for a value, refine the results and change it without leaving the game.</p>
       <dl class="ways">
-        <div><dt data-i18n="wayJbName">Jailbroken</dt><dd data-i18n="wayJb">iOS 16 and later. Install from this repo.</dd></div>
-        <div><dt data-i18n="wayIpaName">No jailbreak</dt><dd data-i18n="wayIpa">Up to the latest iOS. Inject it into a game's IPA; it runs only inside that game.</dd></div>
+        <div><dt data-i18n="wayJbName">Jailbroken</dt><dd data-i18n="wayJb">iOS 16 and later. Install from this repository.</dd></div>
+        <div><dt data-i18n="wayIpaName">Non-jailbroken devices</dt><dd data-i18n="wayIpa">Compatible with the latest iOS versions. Inject it into a game's IPA; it runs only inside that game.</dd></div>
       </dl>
       <div class="actions">
         <a class="btn" href="#install" data-i18n="howInstall">How to install</a>
       </div>
-      <p class="fine" data-i18n="heroFine">Beta. The screens show iME Arena, a demo game built for testing iMemEngn.</p>
+      <p class="fine" data-i18n="heroFine">Beta. Screenshots feature iME Arena, a demo game created to test iMemEngn.</p>
     </article>
 
     <article class="step" data-shot="02-search" data-readout="1260">
@@ -111,7 +111,7 @@
 
     <article class="step" data-shot="07-speed" data-readout="10×">
       <h2 data-i18n="s4Title">Change the game speed.</h2>
-      <p data-i18n="s4Body">Anywhere from 0.25× to 10×. In Unity games iMemEngn changes the game's time scale. Other games are sped up through display timing or the system clock.</p>
+      <p data-i18n="s4Body">Adjust the game speed from 0.25× to 10×. In Unity games iMemEngn changes the game's time scale. Other games are sped up through display timing or the system clock.</p>
     </article>
 
     <article class="step" data-shot="09-il2cpp" data-readout="+0x28">
@@ -156,15 +156,15 @@
         <tbody>
           <tr><th scope="row">rootless</th><td data-i18n="stRootless">rootless jailbreaks (main build)</td></tr>
           <tr><th scope="row">roothide</th><td data-i18n="stRoothide">roothide jailbreaks</td></tr>
-          <tr><th scope="row">rootful</th><td data-i18n="stRootful">Older iOS versions*</td></tr>
+          <tr><th scope="row">rootful</th><td data-i18n="stRootful">Intended for older iOS versions (not yet tested on a physical device).</td></tr>
         </tbody>
       </table>
-      <p class="fine" data-i18n="buildsNote">* It may not work in some environments.</p>
     </div>
     <div class="way" id="no-jailbreak">
-      <h3 data-i18n="ipaTitle">Without a jailbreak</h3>
-      <p class="req" data-i18n="ipaReq">Up to the latest iOS</p>
+      <h3 data-i18n="ipaTitle">Non-jailbroken devices</h3>
+      <p class="req" data-i18n="ipaReq">Compatible with the latest iOS versions</p>
       <p data-i18n="ipaBody">Inject iMemEngn into a game's IPA with the signing tool you prefer, then install the game. iMemEngn runs only inside that game, not system-wide or in other apps.</p>
+      <p class="fine" data-i18n="ipaCompat">Supports the latest iOS versions, subject to app and injection method compatibility.</p>
       <h4 data-i18n="dlTitle">Files for injection</h4>
       <ul class="files">
         <li><a href="../downloads/iMemEngn-0.2.1-inject.deb" download>iMemEngn-0.2.1-inject.deb</a> <span data-i18n="dlDeb">for Sideloadly, Feather and eSign</span></li>

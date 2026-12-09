@@ -179,8 +179,8 @@ PAGE = """<!DOCTYPE html>
   <ul class="needs">
 {needs}
   </ul>
-  <p class="callout">iMemEngn runs only inside the game you add it to. It works up to the latest iOS without a jailbreak.
-  Screens: {shown}, with iME Arena, a demo game built for testing iMemEngn. Your screens may differ slightly between versions.</p>
+  <p class="callout">iMemEngn runs only inside the game you add it to. On non-jailbroken devices, it supports the latest iOS versions, subject to app and injection method compatibility.
+  Screens: {shown}, with iME Arena, a demo game created to test iMemEngn. Your screens may differ slightly between versions.</p>
 
   <h2>Steps</h2>
   <ol class="steps-list">

@@ -105,7 +105,7 @@ h1 {
 html:lang(ja) h1 { letter-spacing: -0.01em; line-height: 1.15; font-size: clamp(2.3rem, 4.6vw, 4rem); }
 /* Japanese headings break only where <wbr> marks a phrase boundary. */
 html:lang(ja) h1, html:lang(ja) h2 { word-break: keep-all; overflow-wrap: anywhere; }
-html:lang(ja) p, html:lang(ja) li { word-break: auto-phrase; }
+html:lang(ja) p, html:lang(ja) li, html:lang(ja) dd, html:lang(ja) td { word-break: auto-phrase; }
 h2 {
   font-size: clamp(1.9rem, 3.1vw, 2.75rem);
   font-weight: 720; line-height: 1.08; letter-spacing: -0.028em; text-wrap: balance;
@@ -128,7 +128,9 @@ html:lang(ja) h2 { letter-spacing: 0; line-height: 1.25; }
 .ways > div { display: grid; grid-template-columns: 8.5rem 1fr; gap: 1rem; padding-top: .7rem; border-top: 1px solid var(--rule); }
 .ways dt { font-weight: 650; color: var(--ink); }
 .ways dd { margin: 0; color: var(--slate); font-size: 1rem; line-height: 1.55; }
-html:lang(ja) .ways > div { grid-template-columns: 6rem 1fr; }
+html:lang(ja) .ways > div { grid-template-columns: 7rem 1fr; }
+/* "入獄環境<wbr>（脱獄不要）" breaks only at the <wbr>, into two lines. */
+html:lang(ja) .ways dt { word-break: keep-all; }
 
 /* The readout: the value of the moment, huge and quiet behind the phone */
 .readout {
