@@ -13,7 +13,7 @@ An apt repository for jailbroken iOS, served with GitHub Pages.
 | --- | --- |
 | iMemEngn — in-app memory editor and game tools (beta) | rootless (`iphoneos-arm64`), rootful (`iphoneos-arm`), roothide (`iphoneos-arm64e`) |
 
-For jailbroken iOS 16 and later; the rootless build is the main one. The rootful build for older iOS versions has not been tested on a device yet.
+For jailbroken iOS 16 and later; the rootless build is the main one. The rootful build for older iOS versions may not work in some environments.
 
 Without a jailbreak, iMemEngn works up to the latest iOS by injecting it into a game's IPA. The files are in `downloads/` (not in the apt index) and the step-by-step guides are in `iMemEngn/guides/`.
 
@@ -58,7 +58,7 @@ landscape iPad frame and picks iPhone or iPad by the visitor's device
 脱獄 iOS 向けの apt リポジトリです。GitHub Pages で配信しています。
 
 - Sileo などに `https://seitanmen.github.io/repo/` を追加してください。
-- iMemEngn はベータ版です。脱獄環境は iOS 16 以降が対象で、古い iOS 向けの rootful 版は実機での動作が未確認です。
+- iMemEngn はベータ版です。脱獄環境は iOS 16 以降が対象で、古い iOS 向けの rootful 版は一部環境で動作しない可能性があります。
 - 非脱獄環境では、ゲームの IPA に注入して最新の iOS まで使えます（そのゲームの中だけで動作）。注入用ファイルは `downloads/`（apt の索引には含めない）、画像付き手順は `iMemEngn/guides/` にあります。
 - iMemEngn の紹介ページ（`iMemEngn/index.html`）は手書きです。トップ（`index.html`）は当面そこへ転送します。パッケージ一覧は `list/` に生成されます。
 - 更新手順: `debs/` に deb を置く → `python3 tools/build.py` → コミットして push。
