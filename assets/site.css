@@ -279,8 +279,9 @@ html:lang(ja) .ways > div { grid-template-columns: 6rem 1fr; }
 }
 .foot a { color: #B7BECA; }
 
-/* Narrow screens: phone pinned on top, text slides under it */
-@media (max-width: 860px) {
+/* Narrow portrait screens: phone pinned on top, text slides under it. A phone held sideways keeps
+   the two columns, text on the left, like an iPad in landscape. */
+@media (max-width: 860px) and (orientation: portrait), (max-width: 560px) {
   :root { --phone-h: min(54vh, 560px); }
   .scrolly { grid-template-columns: minmax(0, 1fr); padding: 0 1.25rem; }
   .stage {
@@ -298,13 +299,16 @@ html:lang(ja) .ways > div { grid-template-columns: 6rem 1fr; }
   .step-hero { min-height: auto; padding-top: 1.5rem; }
   .step-hero h1 { font-size: clamp(2.3rem, 10vw, 3.2rem); }
   .step h2.sr-only + p { margin-top: 0; }
+}
+/* The install section stacks on any narrow screen, sideways phones included. */
+@media (max-width: 860px) {
   .install-grid { grid-template-columns: 1fr; }
   .way + .way { border-left: 0; padding-left: 0; margin-left: 0; border-top: 1px solid #2E3542; padding-top: 2rem; }
   .lang button { padding: .3rem .55rem; }
 }
 @supports (height: 1svh) {
   :root { --phone-h: min(72svh, 740px); }
-  @media (max-width: 860px) {
+  @media (max-width: 860px) and (orientation: portrait), (max-width: 560px) {
     :root { --phone-h: min(54svh, 560px); }
     .step:not(.step-hero) { min-height: 72svh; }
   }

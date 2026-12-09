@@ -48,7 +48,7 @@
     stRootless: "rootless の脱獄（メインのビルド）",
     stRoothide: "roothide の脱獄",
     stRootful: "古い iOS 向け※",
-    buildsNote: "※ 実機での動作は未確認です。",
+    buildsNote: "※一部環境で動作しない可能性があります。",
     ipaTitle: "脱獄なし",
     ipaReq: "最新の iOS まで",
     ipaBody: "お好みの署名ツールで iMemEngn をゲームの IPA に注入し、そのゲームをインストールします。iMemEngn が動くのは注入したゲームの中だけで、システム全体やほかのアプリでは動きません。",
@@ -58,7 +58,6 @@
     guidesTitle: "画像付きの手順（英語）",
     gSideloadly: "Windows PC・Mac で",
     gOnDevice: "iPhone で",
-    ipaShots: "このページの画面も、この方法で注入して撮影しています。",
     notesTitle: "使用上の注意",
     n1: "iMemEngn はアンチチートを回避しません。オンラインゲームで値を書き換えると、アカウントが停止されることがあります。",
     n4: "iOS のバージョン、アプリ、インストール方法によっては、一部の機能が使えないことがあります。",
@@ -167,7 +166,7 @@
 
   // The step crossing a thin band of the viewport owns the phone: the middle on wide screens,
   // and just below the pinned phone on narrow ones, where the text is visible.
-  const narrow = window.matchMedia("(max-width: 860px)");
+  const narrow = window.matchMedia("(max-width: 860px) and (orientation: portrait), (max-width: 560px)");
   let io = null;
   function observe() {
     if (io) io.disconnect();
