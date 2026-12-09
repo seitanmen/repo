@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Inject iMemEngn with Feather — step-by-step guide</title>
+<meta name="description" content="How to add iMemEngn to a game's IPA with Feather on iPhone, without a jailbreak. Step-by-step screenshots.">
+<meta name="theme-color" content="#E9ECF0">
+<link rel="icon" href="../../../CydiaIcon.png">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/guide.css">
+</head>
+<body>
+<header class="nav">
+  <a class="brand" href="../../"><img src="../../../CydiaIcon.png" alt="" width="28" height="28"><span>iMemEngn</span></a>
+  <a class="btn btn-small" href="../../#no-jailbreak">Install</a>
+</header>
+<main class="guide">
+  <p class="crumb"><a href="../../#no-jailbreak">Install without a jailbreak</a></p>
+  <h1>Inject iMemEngn with Feather</h1>
+  <p class="lead">Feather signs apps on your iPhone. Add iMemEngn as a tweak when you sign the game, then install the signed game.</p>
+
+  <h2>Before you start</h2>
+  <ul class="needs">
+    <li><strong>iMemEngn:</strong> <a href="../../../downloads/iMemEngn-0.2.0-inject.deb" download>iMemEngn-0.2.0-inject.deb</a>. Feather also accepts the .dylib. Save it to Files.</li>
+    <li><strong>The game:</strong> a decrypted IPA of the game, saved to Files.</li>
+    <li><strong>Signing:</strong> Your signing certificate: a .p12 file, its password and the matching .mobileprovision.</li>
+  </ul>
+  <p class="callout">iMemEngn runs only inside the game you add it to. It works up to the latest iOS without a jailbreak.
+  Screens: Feather 2.9.0, with iME Arena, a demo game built for testing iMemEngn. Your screens may differ slightly between versions.</p>
+
+  <h2>Steps</h2>
+  <ol class="steps-list">
+    <li>
+      <div class="step-text"><h3>Add your certificate</h3><p>Open <b>Settings</b> and tap <b>Certificates</b>, then <b>+</b>.</p></div>
+      <figure class="shot-frame"><img src="../../../assets/guides/feather/01.jpg" width="600" height="1301" loading="lazy" alt="Step 1: Open Settings and tap Certificates, then +."></figure>
+    </li>
+    <li>
+      <div class="step-text"><h3>Import the certificate files</h3><p>Tap <b>Import Certificate File</b> for the .p12 and <b>Import Provisioning File</b> for the .mobileprovision, enter the certificate's password, and tap <b>Save</b>.</p></div>
+      <figure class="shot-frame"><img src="../../../assets/guides/feather/02.jpg" width="600" height="1301" loading="lazy" alt="Step 2: Tap Import Certificate File for the .p12 and Import Provisioning File for the .mobileprovision, enter the certificate&#x27;s password, and tap Save."></figure>
+    </li>
+    <li>
+      <div class="step-text"><h3>Import the game</h3><p>On the <b>Library</b> tab, tap <b>+</b> and choose <b>Import from Files</b>.</p></div>
+      <figure class="shot-frame"><img src="../../../assets/guides/feather/03.jpg" width="600" height="1301" loading="lazy" alt="Step 3: On the Library tab, tap + and choose Import from Files."></figure>
+    </li>
+    <li>
+      <div class="step-text"><h3>Choose the game&#x27;s IPA</h3><p>Pick the IPA in Files and tap <b>Open</b>.</p></div>
+      <figure class="shot-frame"><img src="../../../assets/guides/feather/04.jpg" width="600" height="1301" loading="lazy" alt="Step 4: Pick the IPA in Files and tap Open."></figure>
+    </li>
+    <li>
+      <div class="step-text"><h3>Start signing the game</h3><p>Tap <b>Sign</b> next to the game.</p></div>
+      <figure class="shot-frame"><img src="../../../assets/guides/feather/05.jpg" width="600" height="1301" loading="lazy" alt="Step 5: Tap Sign next to the game."></figure>
+    </li>
+    <li>
+      <div class="step-text"><h3>Open Tweaks</h3><p>Under <b>Advanced</b>, tap <b>Modify</b> and then <b>Tweaks</b>.</p></div>
+      <figure class="shot-frame"><img src="../../../assets/guides/feather/06.jpg" width="600" height="1301" loading="lazy" alt="Step 6: Under Advanced, tap Modify and then Tweaks."></figure>
+    </li>
+    <li>
+      <div class="step-text"><h3>Add the deb</h3><p>Tap <b>+</b>, select <code>iMemEngn-0.2.0-inject.deb</code> and tap <b>Open</b>.</p></div>
+      <figure class="shot-frame"><img src="../../../assets/guides/feather/07.jpg" width="600" height="1301" loading="lazy" alt="Step 7: Tap +, select iMemEngn-0.2.0-inject.deb and tap Open."></figure>
+    </li>
+    <li>
+      <div class="step-text"><h3>Check the tweak</h3><p>The deb is listed under Tweaks. Leave the injection path and folder as they are, and go back.</p></div>
+      <figure class="shot-frame"><img src="../../../assets/guides/feather/08.jpg" width="600" height="1301" loading="lazy" alt="Step 8: The deb is listed under Tweaks. Leave the injection path and folder as they are, and go back."></figure>
+    </li>
+    <li>
+      <div class="step-text"><h3>Sign and install</h3><p>Under <b>Signing</b>, choose your certificate, then tap <b>Start Signing</b>. Install the signed game when Feather asks.</p></div>
+      <figure class="shot-frame"><img src="../../../assets/guides/feather/09.jpg" width="600" height="1301" loading="lazy" alt="Step 9: Under Signing, choose your certificate, then tap Start Signing. Install the signed game when Feather asks."></figure>
+    </li>
+    <li>
+      <div class="step-text"><h3>Open the game</h3><p>The iMemEngn button appears at the right edge of the screen a moment after the game starts. Tap it to open the panel. iMemEngn runs only inside this game.</p></div>
+      <figure class="shot-frame"><img src="../../../assets/guides/feather/10.jpg" width="600" height="1301" loading="lazy" alt="Step 10: The iMemEngn button appears at the right edge of the screen a moment after the game starts. Tap it to open the panel. iMemEngn runs only inside this game."></figure>
+    </li>
+  </ol>
+
+  <section class="guide-foot">
+    <p>Other ways to inject iMemEngn:</p>
+    <div class="other-guides">
+      <a class="btn btn-quiet btn-small" href="../sideloadly/">Sideloadly</a>
+      <a class="btn btn-quiet btn-small" href="../livecontainer/">LiveContainer</a>
+      <a class="btn btn-quiet btn-small" href="../esign/">eSign</a>
+    </div>
+    <p>iMemEngn does not bypass anti-cheat. Changing values in online games can get your account banned.</p>
+  </section>
+</main>
+<footer class="foot">
+  <a href="../../">iMemEngn</a>
+  <a href="../../../list/">All packages</a>
+  <a href="https://github.com/seitanmen/repo">GitHub</a>
+</footer>
+</body>
+</html>

@@ -142,44 +142,65 @@ html:lang(ja) .ways > div { grid-template-columns: 6rem 1fr; }
   color: #C9D0DA; white-space: nowrap;
   transition: opacity .25s ease, transform .35s cubic-bezier(.2, .7, .2, 1);
 }
-.readout-caption {
-  margin-top: calc(var(--phone-h) * .5 + 1rem);
-  position: absolute; top: 50%;
-  font: 500 .875rem/1 var(--mono); color: var(--slate); letter-spacing: 0;
-}
 .readout.is-swapping .readout-value { opacity: 0; transform: translateY(.12em); }
 
 /* Phone */
+/* Device frames: iPhone 15 Pro and iPad mini from MockUPhone (Apple Design Resources).
+   The screen sits under the frame, which covers its corners and has the Dynamic Island. */
 .phone {
   position: relative; margin: 0;
-  height: var(--phone-h); aspect-ratio: 393 / 852;
-  padding: calc(var(--phone-h) * .016);
-  border-radius: calc(var(--phone-h) * .085);
-  background:
-    linear-gradient(145deg, #4A4F58 0%, var(--titanium) 18%, #1C1F24 55%, #3A3E46 100%);
-  box-shadow:
-    inset 0 0 0 1px rgba(255,255,255,.14),
-    0 2px 4px rgba(20,25,34,.18),
-    0 40px 80px -30px rgba(20,25,34,.55);
+  height: var(--phone-h); aspect-ratio: 779 / 1600;
+  filter: drop-shadow(0 30px 34px rgba(20,25,34,.32));
+}
+.phone::after, .tablet::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: url(frames/iphone-15-pro.png) center / 100% 100% no-repeat;
 }
 .phone-screen {
-  position: relative; width: 100%; height: 100%; overflow: hidden;
-  border-radius: calc(var(--phone-h) * .07);
-  background: #000;
+  position: absolute; left: 4.4857%; top: 1.8825%; width: 91.1833%; height: 96.2349%;
+  overflow: hidden; border-radius: calc(var(--phone-h) * .06); background: #000;
 }
+/* iPad mini in landscape: as wide as the stage allows, never taller than it would be at the phone's height. */
+.tablet {
+  position: relative; margin: 0;
+  width: var(--tablet-w); aspect-ratio: 1600 / 1102;
+  filter: drop-shadow(0 30px 34px rgba(20,25,34,.26));
+}
+.tablet::after { background-image: url(frames/ipad-mini-landscape.png); }
+.tablet-screen {
+  position: absolute; left: 4.9402%; top: 6.9444%; width: 90.2789%; height: 86.1111%;
+  overflow: hidden; border-radius: calc(var(--tablet-w) * .022); background: #000;
+}
+.tablet .shot { object-fit: cover; }
+
+/* Both devices share the stage. In the hero they stand side by side, the iPhone on the left in front
+   of the iPad; past the hero only the visitor's kind of device stays (data-device, set by site.js).
+   The stage is a size container so the devices can be placed against its edges (cqw). */
+.stage { container-type: size; --tablet-w: min(100cqw - 2rem, calc(var(--phone-h) * 1.452)); }
+.phone, .tablet {
+  grid-area: 1 / 1;
+  transition: translate .8s cubic-bezier(.2, .7, .2, 1), scale .8s cubic-bezier(.2, .7, .2, 1), opacity .5s ease;
+}
+.phone { z-index: 1; }
+.stage.is-hero .phone {
+  scale: .72; translate: calc(-50cqw + var(--phone-h) * .175) calc(var(--phone-h) * .06);
+}
+.stage.is-hero .tablet {
+  scale: .8; translate: calc(50cqw - var(--tablet-w) * .4) calc(var(--phone-h) * -.08);
+}
+[data-device="iphone"] .stage:not(.is-hero) .tablet { opacity: 0; translate: 30cqw 0; scale: .8; }
+[data-device="ipad"] .stage:not(.is-hero) .phone { opacity: 0; translate: -30cqw 0; scale: .8; }
 .shot {
   position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
   opacity: 0; transition: opacity .45s ease;
 }
 .shot.is-active { opacity: 1; }
-.island {
-  position: absolute; top: 1.4%; left: 50%; transform: translateX(-50%);
-  width: 31%; height: 4.2%; border-radius: 999px; background: #000;
-}
+
 
 /* Page-load moment: the phone settles in once */
 @media (prefers-reduced-motion: no-preference) {
-  .phone { animation: settle 1.1s cubic-bezier(.16, .84, .3, 1) both .15s; }
+  .phone, .tablet { animation: settle 1.1s cubic-bezier(.16, .84, .3, 1) backwards .15s; }
+  .tablet { animation-delay: .05s; }
   .readout-value { animation: rise 1.4s ease both .35s; }
   @keyframes settle {
     from { transform: translateY(70px) rotate(-5deg) scale(.96); opacity: 0; }
@@ -189,7 +210,7 @@ html:lang(ja) .ways > div { grid-template-columns: 6rem 1fr; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .step, .shot, .readout-value { transition: none; }
+  .step, .shot, .readout-value, .phone, .tablet { transition: none; }
 }
 
 /* Install */
@@ -253,8 +274,9 @@ html:lang(ja) .ways > div { grid-template-columns: 6rem 1fr; }
     align-self: start; background: var(--paper);
     margin: 0 -1.25rem; /* full-bleed so text slides under it */
   }
-  .readout-caption { display: none; }
   .readout-value { font-size: clamp(5rem, 26vw, 9rem); }
+  .stage.is-hero .phone { scale: .62; translate: calc(-50cqw + var(--phone-h) * .16) calc(var(--phone-h) * .05); }
+  .stage.is-hero .tablet { scale: .78; translate: calc(50cqw - var(--tablet-w) * .39 - 2px) calc(var(--phone-h) * -.07); }
   .steps { grid-row: 2; position: relative; z-index: 1; }
   .step {
     min-height: 72vh; justify-content: flex-start; max-width: none;

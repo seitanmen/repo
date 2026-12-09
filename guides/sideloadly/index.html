@@ -2,72 +2,13 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Inject iMemEngn with Sideloadly — step-by-step guide</title>
-<meta name="description" content="How to add iMemEngn to a game's IPA with Sideloadly on a Windows PC or Mac, without a jailbreak. Step-by-step screenshots.">
-<meta name="theme-color" content="#E9ECF0">
-<link rel="icon" href="../../CydiaIcon.png">
-<link rel="stylesheet" href="../../assets/site.css">
-<link rel="stylesheet" href="../../assets/guide.css">
+<title>Moved</title>
+<meta name="robots" content="noindex">
+<meta http-equiv="refresh" content="0; url=../../iMemEngn/guides/sideloadly/">
+<link rel="canonical" href="https://seitanmen.github.io/repo/iMemEngn/guides/sideloadly/">
+<script>location.replace("../../iMemEngn/guides/sideloadly/" + location.search + location.hash);</script>
 </head>
 <body>
-<header class="nav">
-  <a class="brand" href="../../"><img src="../../CydiaIcon.png" alt="" width="28" height="28"><span>iMemEngn</span></a>
-  <a class="btn btn-small" href="../../#no-jailbreak">Install</a>
-</header>
-<main class="guide">
-  <p class="crumb"><a href="../../#no-jailbreak">Install without a jailbreak</a></p>
-  <h1>Inject iMemEngn with Sideloadly</h1>
-  <p class="lead">Sideloadly runs on a Windows PC or Mac. It signs the game with your Apple ID, adds iMemEngn while signing, and installs the game on your iPhone over a cable.</p>
-
-  <h2>Before you start</h2>
-  <ul class="needs">
-    <li><strong>A computer:</strong> a Windows PC or Mac with Sideloadly. On Windows, Sideloadly also needs iTunes and iCloud from Apple's website (not the Microsoft Store versions).</li>
-    <li><strong>iMemEngn:</strong> <a href="../../downloads/iMemEngn-0.2.0-inject.deb" download>iMemEngn-0.2.0-inject.deb</a>, saved on the computer.</li>
-    <li><strong>The game:</strong> a decrypted IPA of the game, saved on the computer.</li>
-    <li><strong>Your iPhone</strong>, a cable, and an Apple ID to sign with.</li>
-  </ul>
-  <p class="callout">iMemEngn runs only inside the game you add it to. It works up to the latest iOS without a jailbreak.
-  Screens: Sideloadly 0.80 on a Mac (the Windows version has the same layout), with iME Arena, a demo game built for testing iMemEngn. Your screens may differ slightly between versions.</p>
-
-  <h2>Steps</h2>
-  <ol class="steps-list">
-    <li class="wide">
-      <div class="step-text"><h3>Load the game&#x27;s IPA</h3><p>Click the IPA icon, or drag the IPA onto it, and choose the game's IPA.</p></div>
-      <figure class="shot-frame wide-frame"><img src="../../assets/guides/sideloadly/01.jpg" width="900" height="474" loading="lazy" alt="Step 1: Click the IPA icon, or drag the IPA onto it, and choose the game&#x27;s IPA."></figure>
-    </li>
-    <li class="wide">
-      <div class="step-text"><h3>Choose your iPhone and Apple ID</h3><p>Connect your iPhone with the cable and pick it under <b>iDevice</b>. Enter your Apple ID under <b>Apple ID</b>. Both are hidden in these screenshots.</p></div>
-      <figure class="shot-frame wide-frame"><img src="../../assets/guides/sideloadly/02.jpg" width="900" height="474" loading="lazy" alt="Step 2: Connect your iPhone with the cable and pick it under iDevice. Enter your Apple ID under Apple ID. Both are hidden in these screenshots."></figure>
-    </li>
-    <li class="desk">
-      <div class="step-text"><h3>Turn on tweak injection</h3><p>Click <b>Advanced Options</b>. Under <b>Tweak Injection</b>, tick <b>Inject dylibs/frameworks</b>, then click <b>+dylib/deb/bundle</b>.</p></div>
-      <figure class="shot-frame wide-frame"><img src="../../assets/guides/sideloadly/03.jpg" width="900" height="1186" loading="lazy" alt="Step 3: Click Advanced Options. Under Tweak Injection, tick Inject dylibs/frameworks, then click +dylib/deb/bundle."></figure>
-    </li>
-    <li class="desk">
-      <div class="step-text"><h3>Add the deb and start</h3><p>Choose <code>iMemEngn-0.2.0-inject.deb</code>. It appears in the list. Click <b>Start</b> and enter your Apple ID password when Sideloadly asks. Sideloadly signs the game and installs it on your iPhone.</p><p>The first time, you may need to trust your Apple ID on the iPhone in <b>Settings › General › VPN &amp; Device Management</b>, and turn on <b>Developer Mode</b>.</p></div>
-      <figure class="shot-frame wide-frame"><img src="../../assets/guides/sideloadly/04.jpg" width="900" height="1186" loading="lazy" alt="Step 4: Choose iMemEngn-0.2.0-inject.deb. It appears in the list. Click Start and enter your Apple ID password when Sideloadly asks. Sideloadly signs the game and installs it on your iPhone.The first time, you may need to trust your Apple ID on the iPhone in Settings › General › VPN &amp; Device Management, and turn on Developer Mode."></figure>
-    </li>
-    <li>
-      <div class="step-text"><h3>Open the game</h3><p>The iMemEngn button appears at the right edge of the screen a moment after the game starts. Tap it to open the panel. iMemEngn runs only inside this game.</p></div>
-      <figure class="shot-frame"><img src="../../assets/guides/sideloadly/05.jpg" width="600" height="1301" loading="lazy" alt="Step 5: The iMemEngn button appears at the right edge of the screen a moment after the game starts. Tap it to open the panel. iMemEngn runs only inside this game."></figure>
-    </li>
-  </ol>
-
-  <section class="guide-foot">
-    <p>Other ways to inject iMemEngn:</p>
-    <div class="other-guides">
-      <a class="btn btn-quiet btn-small" href="../livecontainer/">LiveContainer</a>
-      <a class="btn btn-quiet btn-small" href="../feather/">Feather</a>
-      <a class="btn btn-quiet btn-small" href="../esign/">eSign</a>
-    </div>
-    <p>iMemEngn does not bypass anti-cheat. Changing values in online games can get your account banned.</p>
-  </section>
-</main>
-<footer class="foot">
-  <a href="../../">iMemEngn</a>
-  <a href="../../list/">All packages</a>
-  <a href="https://github.com/seitanmen/repo">GitHub</a>
-</footer>
+<p>This guide has moved to <a href="../../iMemEngn/guides/sideloadly/">iMemEngn/guides/sideloadly/</a></p>
 </body>
 </html>

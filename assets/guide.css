@@ -30,14 +30,22 @@
 }
 .step-text p { margin: .5rem 0 0; color: var(--slate); max-width: 34em; }
 .step-text ol { margin: .6rem 0 0; padding-left: 1.2rem; color: var(--slate); }
+/* iPhone 15 Pro frame (MockUPhone / Apple Design Resources); the screenshot sits under it. */
 .shot-frame {
-  margin: 0; justify-self: center; width: 100%; max-width: 300px;
-  padding: 7px; border-radius: 42px; background: var(--titanium);
-  box-shadow: 0 24px 50px -24px rgba(20, 25, 34, .5);
+  position: relative; margin: 0; justify-self: center; width: 100%; max-width: 300px;
+  aspect-ratio: 779 / 1600; filter: drop-shadow(0 20px 24px rgba(20, 25, 34, .3));
 }
-.shot-frame img { width: 100%; height: auto; border-radius: 35px; }
-.wide-frame { max-width: 100%; padding: 0; border-radius: 12px; background: none; }
-.wide-frame img { border-radius: 12px; border: 1px solid var(--rule); }
+.shot-frame::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: url(frames/iphone-15-pro.png) center / 100% 100% no-repeat;
+}
+.shot-frame img {
+  position: absolute; left: 4.4857%; top: 1.8825%; width: 91.1833%; height: 96.2349%;
+  object-fit: cover; border-radius: 12% / 5.6%;
+}
+/* Desktop windows: no device frame. */
+.wide-frame { margin: 0; justify-self: center; width: 100%; max-width: 100%; }
+.wide-frame img { width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--rule); }
 .steps-list > li.wide { grid-template-columns: minmax(0, 1fr); }
 .steps-list > li.wide .wide-frame { max-width: 40rem; justify-self: start; }
 .steps-list > li.desk { grid-template-columns: minmax(0, 1fr) minmax(0, 420px); }
@@ -48,5 +56,5 @@
 @media (max-width: 720px) {
   .steps-list > li, .steps-list > li.desk { grid-template-columns: minmax(0, 1fr); }
   .shot-frame { max-width: 260px; }
-  .shot-frame.wide-frame { max-width: 100%; }
+  .wide-frame { max-width: 100%; }
 }

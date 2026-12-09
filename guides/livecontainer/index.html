@@ -2,95 +2,13 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Inject iMemEngn with LiveContainer — step-by-step guide</title>
-<meta name="description" content="How to add iMemEngn to a game's IPA with LiveContainer on iPhone, without a jailbreak. Step-by-step screenshots.">
-<meta name="theme-color" content="#E9ECF0">
-<link rel="icon" href="../../CydiaIcon.png">
-<link rel="stylesheet" href="../../assets/site.css">
-<link rel="stylesheet" href="../../assets/guide.css">
+<title>Moved</title>
+<meta name="robots" content="noindex">
+<meta http-equiv="refresh" content="0; url=../../iMemEngn/guides/livecontainer/">
+<link rel="canonical" href="https://seitanmen.github.io/repo/iMemEngn/guides/livecontainer/">
+<script>location.replace("../../iMemEngn/guides/livecontainer/" + location.search + location.hash);</script>
 </head>
 <body>
-<header class="nav">
-  <a class="brand" href="../../"><img src="../../CydiaIcon.png" alt="" width="28" height="28"><span>iMemEngn</span></a>
-  <a class="btn btn-small" href="../../#no-jailbreak">Install</a>
-</header>
-<main class="guide">
-  <p class="crumb"><a href="../../#no-jailbreak">Install without a jailbreak</a></p>
-  <h1>Inject iMemEngn with LiveContainer</h1>
-  <p class="lead">LiveContainer runs apps inside itself, so you can add iMemEngn to a game without re-signing the game's IPA. iMemEngn goes into a tweak folder that only that game uses.</p>
-
-  <h2>Before you start</h2>
-  <ul class="needs">
-    <li><strong>iMemEngn:</strong> <a href="../../downloads/iMemEngn-0.2.0.dylib" download>iMemEngn-0.2.0.dylib</a>. LiveContainer loads .dylib files (not .deb). Save it to Files.</li>
-    <li><strong>The game:</strong> a decrypted IPA of the game, saved to Files.</li>
-    <li><strong>Signing:</strong> LiveContainer installed with SideStore or AltStore, with its certificate imported (needed on iOS 26 and later).</li>
-  </ul>
-  <p class="callout">iMemEngn runs only inside the game you add it to. It works up to the latest iOS without a jailbreak.
-  Screens: LiveContainer 3.8.0, with iME Arena, a demo game built for testing iMemEngn. Your screens may differ slightly between versions.</p>
-
-  <h2>Steps</h2>
-  <ol class="steps-list">
-    <li>
-      <div class="step-text"><h3>Import the certificate</h3><p>In LiveContainer, open <b>Settings</b> and tap <b>Import Certificate</b> (or <b>Import Certificate from SideStore</b>). Without it, LiveContainer cannot run apps on iOS 26 and later.</p></div>
-      <figure class="shot-frame"><img src="../../assets/guides/livecontainer/01.jpg" width="600" height="1301" loading="lazy" alt="Step 1: In LiveContainer, open Settings and tap Import Certificate (or Import Certificate from SideStore). Without it, LiveContainer cannot run apps on iOS 26 and later."></figure>
-    </li>
-    <li>
-      <div class="step-text"><h3>Add the game</h3><p>On the <b>Apps</b> tab, tap <b>+</b> and choose <b>Install IPA File</b>.</p></div>
-      <figure class="shot-frame"><img src="../../assets/guides/livecontainer/02.jpg" width="600" height="1301" loading="lazy" alt="Step 2: On the Apps tab, tap + and choose Install IPA File."></figure>
-    </li>
-    <li>
-      <div class="step-text"><h3>Choose the game&#x27;s IPA</h3><p>Pick the IPA in Files. The game appears in My Apps.</p></div>
-      <figure class="shot-frame"><img src="../../assets/guides/livecontainer/03.jpg" width="600" height="1301" loading="lazy" alt="Step 3: Pick the IPA in Files. The game appears in My Apps."></figure>
-    </li>
-    <li>
-      <div class="step-text"><h3>Make a tweak folder</h3><p>On the <b>Tweaks</b> tab, tap <b>+</b> and choose <b>New folder</b>. A folder keeps iMemEngn out of your other apps; files placed directly on the Tweaks tab load into every app.</p></div>
-      <figure class="shot-frame"><img src="../../assets/guides/livecontainer/04.jpg" width="600" height="1301" loading="lazy" alt="Step 4: On the Tweaks tab, tap + and choose New folder. A folder keeps iMemEngn out of your other apps; files placed directly on the Tweaks tab load into every app."></figure>
-    </li>
-    <li>
-      <div class="step-text"><h3>Name it iMemEngn</h3><p>Type <code>iMemEngn</code> and tap <b>OK</b>.</p></div>
-      <figure class="shot-frame"><img src="../../assets/guides/livecontainer/05.jpg" width="600" height="1301" loading="lazy" alt="Step 5: Type iMemEngn and tap OK."></figure>
-    </li>
-    <li>
-      <div class="step-text"><h3>Import the dylib</h3><p>Open the new folder, tap <b>+</b>, choose <b>Import Tweak</b>, select <code>iMemEngn-0.2.0.dylib</code> and tap <b>Open</b>.</p></div>
-      <figure class="shot-frame"><img src="../../assets/guides/livecontainer/06.jpg" width="600" height="1301" loading="lazy" alt="Step 6: Open the new folder, tap +, choose Import Tweak, select iMemEngn-0.2.0.dylib and tap Open."></figure>
-    </li>
-    <li>
-      <div class="step-text"><h3>Check it is on</h3><p>The dylib is listed in the folder with its switch on.</p></div>
-      <figure class="shot-frame"><img src="../../assets/guides/livecontainer/07.jpg" width="600" height="1301" loading="lazy" alt="Step 7: The dylib is listed in the folder with its switch on."></figure>
-    </li>
-    <li>
-      <div class="step-text"><h3>Open the game&#x27;s settings</h3><p>Back on the <b>Apps</b> tab, touch and hold the game, then tap <b>Settings</b>.</p></div>
-      <figure class="shot-frame"><img src="../../assets/guides/livecontainer/08.jpg" width="600" height="1301" loading="lazy" alt="Step 8: Back on the Apps tab, touch and hold the game, then tap Settings."></figure>
-    </li>
-    <li>
-      <div class="step-text"><h3>Pick the tweak folder</h3><p>Tap <b>Tweak Folder</b> and choose <b>iMemEngn</b>.</p></div>
-      <figure class="shot-frame"><img src="../../assets/guides/livecontainer/09.jpg" width="600" height="1301" loading="lazy" alt="Step 9: Tap Tweak Folder and choose iMemEngn."></figure>
-    </li>
-    <li>
-      <div class="step-text"><h3>Run the game</h3><p>Go back and tap <b>Run</b>.</p></div>
-      <figure class="shot-frame"><img src="../../assets/guides/livecontainer/10.jpg" width="600" height="1301" loading="lazy" alt="Step 10: Go back and tap Run."></figure>
-    </li>
-    <li>
-      <div class="step-text"><h3>Open the game</h3><p>The iMemEngn button appears at the right edge of the screen a moment after the game starts. Tap it to open the panel. iMemEngn runs only inside this game.</p></div>
-      <figure class="shot-frame"><img src="../../assets/guides/livecontainer/11.jpg" width="600" height="1301" loading="lazy" alt="Step 11: The iMemEngn button appears at the right edge of the screen a moment after the game starts. Tap it to open the panel. iMemEngn runs only inside this game."></figure>
-    </li>
-  </ol>
-
-  <section class="guide-foot">
-    <p>Other ways to inject iMemEngn:</p>
-    <div class="other-guides">
-      <a class="btn btn-quiet btn-small" href="../sideloadly/">Sideloadly</a>
-      <a class="btn btn-quiet btn-small" href="../feather/">Feather</a>
-      <a class="btn btn-quiet btn-small" href="../esign/">eSign</a>
-    </div>
-    <p>iMemEngn does not bypass anti-cheat. Changing values in online games can get your account banned.</p>
-  </section>
-</main>
-<footer class="foot">
-  <a href="../../">iMemEngn</a>
-  <a href="../../list/">All packages</a>
-  <a href="https://github.com/seitanmen/repo">GitHub</a>
-</footer>
+<p>This guide has moved to <a href="../../iMemEngn/guides/livecontainer/">iMemEngn/guides/livecontainer/</a></p>
 </body>
 </html>

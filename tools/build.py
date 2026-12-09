@@ -3,7 +3,7 @@
 
 Writes Packages (+ .gz/.bz2/.xz/.zst), Release, the Sileo/HTML
 depictions and the package list (list/index.html). The root
-index.html is the hand-written product page and is left alone. Run from anywhere:
+index.html redirects to the hand-written iMemEngn page (iMemEngn/index.html); both are left alone. Run from anywhere:
 
     python3 tools/build.py
 
@@ -67,7 +67,7 @@ IME_NOTE = (
     "Without a jailbreak, iMemEngn works up to the latest iOS: inject it "
     "into the game's IPA with Sideloadly, LiveContainer, Feather, eSign or "
     "a similar tool, and it runs only inside that game. Guides: "
-    "https://seitanmen.github.io/repo/#no-jailbreak"
+    "https://seitanmen.github.io/repo/iMemEngn/#no-jailbreak"
 )
 IME_NOTE_JA = (
     "ゲーム自身のプロセス内で動作します。アンチチート回避は含みません。"
@@ -76,7 +76,7 @@ IME_NOTE_JA = (
     "roothide 版もあります。古い iOS 向けの rootful 版は実機での動作が未確認です。\n\n"
     "非脱獄環境では最新の iOS まで使えます。Sideloadly・LiveContainer・Feather・"
     "eSign などでゲームの IPA に注入すると、そのゲームの中だけで動作します。"
-    "手順: https://seitanmen.github.io/repo/#no-jailbreak"
+    "手順: https://seitanmen.github.io/repo/iMemEngn/#no-jailbreak"
 )
 
 PACKAGES_META = {
@@ -454,7 +454,7 @@ def main():
             sileo_depiction(pkg_id, versions, meta),
             ensure_ascii=False, indent=2) + "\n")
         (out / "index.html").write_text(html_depiction(pkg_id, versions, meta))
-    # index.html at the root is the hand-written product page (not generated).
+    # index.html at the root (a redirect) and iMemEngn/ are hand-written (not generated).
     (ROOT / "list").mkdir(exist_ok=True)
     (ROOT / "list" / "index.html").write_text(landing(groups))
     (ROOT / ".nojekyll").write_text("")

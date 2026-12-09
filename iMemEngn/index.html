@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>iMemEngn — an in-game memory editor for iOS</title>
+<meta name="description" content="iMemEngn is a memory editor that runs inside iOS games. Search, refine and change values, change the game speed and browse Unity IL2CPP classes. Jailbroken iOS 16 and later, or any recent iOS without a jailbreak by IPA injection.">
+<meta name="theme-color" content="#E9ECF0">
+<link rel="icon" href="../CydiaIcon.png">
+<link rel="apple-touch-icon" href="../CydiaIcon.png">
+<link rel="stylesheet" href="../assets/site.css">
+<script>
+  // Pick the language before first paint, so Japanese styles apply at once.
+  (function () {
+    var l = null;
+    try { l = localStorage.getItem("ime-lang"); } catch (e) {}
+    if (!l) l = (navigator.language || "").toLowerCase().indexOf("ja") === 0 ? "ja" : "en";
+    document.documentElement.lang = l === "ja" ? "ja" : "en";
+  })();
+</script>
+</head>
+<body>
+<a class="skip" href="#install" data-i18n="skip">Skip to install</a>
+
+<header class="nav">
+  <a class="brand" href="./"><img src="../CydiaIcon.png" alt="" width="28" height="28"><span>iMemEngn</span></a>
+  <div class="nav-end">
+    <div class="lang" role="group" aria-label="Language" data-i18n-label="langLabel">
+      <button type="button" data-lang="en" aria-pressed="true">EN</button>
+      <button type="button" data-lang="ja" lang="ja" aria-pressed="false">日本語</button>
+    </div>
+    <a class="btn btn-small" href="sileo://source/https://seitanmen.github.io/repo/" data-i18n="addSileo">Add to Sileo</a>
+  </div>
+</header>
+
+<main>
+<section class="scrolly" aria-label="What iMemEngn does" data-i18n-label="storyLabel">
+  <div class="stage is-hero">
+    <div class="readout" aria-hidden="true">
+      <span class="readout-value">1,260</span>
+    </div>
+    <figure class="tablet" aria-hidden="true">
+      <div class="tablet-screen">
+        <img class="shot is-active" data-shot="01-game" src="../assets/site/ipad/01-game.jpg" width="1000" height="657" alt="">
+        <img class="shot" data-shot="02-search" src="../assets/site/ipad/02-search.jpg" width="1000" height="657" loading="lazy" alt="">
+        <img class="shot" data-shot="03-results" src="../assets/site/ipad/03-results.jpg" width="1000" height="657" loading="lazy" alt="">
+        <img class="shot" data-shot="04-refined" src="../assets/site/ipad/04-refined.jpg" width="1000" height="657" loading="lazy" alt="">
+        <img class="shot" data-shot="05-edit" src="../assets/site/ipad/05-edit.jpg" width="1000" height="657" loading="lazy" alt="">
+        <img class="shot" data-shot="06-after" src="../assets/site/ipad/06-after.jpg" width="1000" height="657" loading="lazy" alt="">
+        <img class="shot" data-shot="07-speed" src="../assets/site/ipad/07-speed.jpg" width="1000" height="657" loading="lazy" alt="">
+        <img class="shot" data-shot="09-il2cpp" src="../assets/site/ipad/09-il2cpp.jpg" width="1000" height="657" loading="lazy" alt="">
+        <img class="shot" data-shot="08-tools" src="../assets/site/ipad/08-tools.jpg" width="1000" height="657" loading="lazy" alt="">
+      </div>
+    </figure>
+    <figure class="phone">
+      <div class="phone-screen">
+        <img class="shot is-active" data-shot="01-game" data-i18n-alt="alt-01-game" src="../assets/site/01-game.jpg" width="786" height="1704" alt="iME Arena, a demo game, with the iMemEngn button at the right edge. The player has 1,260 gold.">
+        <img class="shot" data-shot="02-search" data-i18n-alt="alt-02-search" src="../assets/site/02-search.jpg" width="786" height="1704" loading="lazy" alt="The Memory tab with 1260 typed into the value field and 32-bit integer selected.">
+        <img class="shot" data-shot="03-results" data-i18n-alt="alt-03-results" src="../assets/site/03-results.jpg" width="786" height="1704" loading="lazy" alt="The search results for 1260.">
+        <img class="shot" data-shot="04-refined" data-i18n-alt="alt-04-refined" src="../assets/site/04-refined.jpg" width="786" height="1704" loading="lazy" alt="After refining with 1284, one result is left.">
+        <img class="shot" data-shot="05-edit" data-i18n-alt="alt-05-edit" src="../assets/site/05-edit.jpg" width="786" height="1704" loading="lazy" alt="Editing the value at 0x658c571d8: 50000 typed, with Write and Freeze buttons.">
+        <img class="shot" data-shot="06-after" data-i18n-alt="alt-06-after" src="../assets/site/06-after.jpg" width="786" height="1704" loading="lazy" alt="Back in the game, the gold counter shows 50,000.">
+        <img class="shot" data-shot="07-speed" data-i18n-alt="alt-07-speed" src="../assets/site/07-speed.jpg" width="786" height="1704" loading="lazy" alt="The Speed tab with presets from 0.25x to 10x and Unity, Display and Clock methods.">
+        <img class="shot" data-shot="09-il2cpp" data-i18n-alt="alt-09-il2cpp" src="../assets/site/09-il2cpp.jpg" width="786" height="1704" loading="lazy" alt="The IL2CPP tool showing Arena.PlayerData fields, with gold at offset 0x28.">
+        <img class="shot" data-shot="08-tools" data-i18n-alt="alt-08-tools" src="../assets/site/08-tools.jpg" width="786" height="1704" loading="lazy" alt="The Tools tab: cheat table, memory viewer, offset patcher, watchpoint, disassembler, IL2CPP, Lua script and location.">
+      </div>
+    </figure>
+  </div>
+
+  <div class="steps">
+    <article class="step step-hero" data-shot="01-game" data-readout="1,260">
+      <h1 data-i18n="heroTitle">Change the values stored in your game.</h1>
+      <p class="lead" data-i18n="heroLead">iMemEngn is a memory editor that runs inside the game. Search for a value, refine the results and change it without leaving the game.</p>
+      <dl class="ways">
+        <div><dt data-i18n="wayJbName">Jailbroken</dt><dd data-i18n="wayJb">iOS 16 and later. Install from this repo.</dd></div>
+        <div><dt data-i18n="wayIpaName">No jailbreak</dt><dd data-i18n="wayIpa">Up to the latest iOS. Inject it into a game's IPA; it runs only inside that game.</dd></div>
+      </dl>
+      <div class="actions">
+        <a class="btn" href="#install" data-i18n="howInstall">How to install</a>
+      </div>
+      <p class="fine" data-i18n="heroFine">Beta. The screens show iME Arena, a demo game built for testing iMemEngn.</p>
+    </article>
+
+    <article class="step" data-shot="02-search" data-readout="1260">
+      <p class="seq" aria-hidden="true">1/3</p>
+      <h2 data-i18n="s1Title">Search for a value you can see.</h2>
+      <p data-i18n="s1Body">The game shows 1,260 gold. Enter 1260 and search. iMemEngn scans the game's memory for 8- to 64-bit integers, floating-point numbers, strings, byte patterns and XOR-encoded values.</p>
+    </article>
+
+    <article class="step" data-shot="03-results" data-readout="11" data-readout-ipad="3">
+      <p class="seq" aria-hidden="true">2/3</p>
+      <h2 data-i18n="s2Title">Play, then refine the search.</h2>
+      <p data-i18n="s2Body">The first search finds every 1260 in memory. Win a battle and your gold goes up to 1,284. Search again with the new value and the results narrow down to one.</p>
+    </article>
+
+    <article class="step" data-shot="04-refined" data-readout="1">
+      <h2 class="sr-only" data-i18n="s2bTitle">One match left</h2>
+      <p data-i18n="s2bBody">Only one address remains. Results update twice a second, so you can watch the value change as you play.</p>
+    </article>
+
+    <article class="step" data-shot="05-edit" data-readout="50,000">
+      <p class="seq" aria-hidden="true">3/3</p>
+      <h2 data-i18n="s3Title">Change the value.</h2>
+      <p data-i18n="s3Body">Tap the result, enter a new value and tap Write. Freeze keeps the value fixed, or stops it from dropping below a value you set.</p>
+    </article>
+
+    <article class="step" data-shot="06-after" data-readout="50,000">
+      <h2 class="sr-only" data-i18n="s3bTitle">The change shows up in the game</h2>
+      <p data-i18n="s3bBody">Close the panel and your gold is now 50,000.</p>
+    </article>
+
+    <article class="step" data-shot="07-speed" data-readout="10×">
+      <h2 data-i18n="s4Title">Change the game speed.</h2>
+      <p data-i18n="s4Body">Anywhere from 0.25× to 10×. In Unity games iMemEngn changes the game's time scale. Other games are sped up through display timing or the system clock.</p>
+    </article>
+
+    <article class="step" data-shot="09-il2cpp" data-readout="+0x28">
+      <h2 data-i18n="s5Title">Look inside Unity games.</h2>
+      <p data-i18n="s5Body">The IL2CPP browser lists a game's classes with each field's name, type and offset, and finds live instances. Here, the gold field is at offset 0x28 in PlayerData.</p>
+    </article>
+
+    <article class="step" data-shot="08-tools" data-readout="gg.*">
+      <h2 data-i18n="s6Title">More tools.</h2>
+      <ul class="toolbox">
+        <li data-i18n="t1">Pointer scans to find a value again after the game restarts</li>
+        <li data-i18n="t2">Watchpoints that show which code writes to an address</li>
+        <li data-i18n="t3">Cheat tables, an offset patcher and an ARM64 disassembler</li>
+        <li data-i18n="t4">Lua scripting with support for GameGuardian's gg.* API</li>
+        <li data-i18n="t5">Touch recording and playback</li>
+        <li data-i18n="t6">Location spoofing with routes, adjustable movement speed and a joystick</li>
+      </ul>
+    </article>
+  </div>
+</section>
+
+
+<section class="install" id="install" aria-labelledby="install-title">
+  <h2 id="install-title" data-i18n="installTitle">Install</h2>
+  <div class="install-grid">
+    <div class="way" id="jailbroken">
+      <h3 data-i18n="jbTitle">Jailbroken devices</h3>
+      <p class="req" data-i18n="jbReq">iOS 16 and later</p>
+      <p data-i18n="jbBody">Add this repo to Sileo, Zebra or another package manager and install iMemEngn. Then turn it on in Settings for the apps you want to use it in.</p>
+      <div class="source">
+        <code id="source-url">https://seitanmen.github.io/repo/</code>
+        <button type="button" class="btn btn-quiet btn-small" id="copy" data-i18n="copy">Copy</button>
+      </div>
+      <p class="copy-status" id="copy-status" role="status"></p>
+      <div class="actions">
+        <a class="btn" href="sileo://source/https://seitanmen.github.io/repo/" data-i18n="addSileo">Add to Sileo</a>
+        <a class="btn btn-quiet" href="zbra://sources/add/https://seitanmen.github.io/repo/" data-i18n="addZebra">Add to Zebra</a>
+      </div>
+      <table class="builds">
+        <caption class="sr-only" data-i18n="buildsCaption">Builds</caption>
+        <thead><tr><th scope="col" data-i18n="colBuild">Build</th><th scope="col" data-i18n="colStatus">For</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">rootless</th><td data-i18n="stRootless">rootless jailbreaks (main build)</td></tr>
+          <tr><th scope="row">roothide</th><td data-i18n="stRoothide">roothide jailbreaks</td></tr>
+          <tr><th scope="row">rootful</th><td data-i18n="stRootful">Older iOS versions*</td></tr>
+        </tbody>
+      </table>
+      <p class="fine" data-i18n="buildsNote">* Not yet tested on a device.</p>
+    </div>
+    <div class="way" id="no-jailbreak">
+      <h3 data-i18n="ipaTitle">Without a jailbreak</h3>
+      <p class="req" data-i18n="ipaReq">Up to the latest iOS</p>
+      <p data-i18n="ipaBody">Inject iMemEngn into a game's IPA with the signing tool you prefer, then install the game. iMemEngn runs only inside that game, not system-wide or in other apps.</p>
+      <h4 data-i18n="dlTitle">Files for injection</h4>
+      <ul class="files">
+        <li><a href="../downloads/iMemEngn-0.2.0-inject.deb" download>iMemEngn-0.2.0-inject.deb</a> <span data-i18n="dlDeb">for Sideloadly, Feather and eSign</span></li>
+        <li><a href="../downloads/iMemEngn-0.2.0.dylib" download>iMemEngn-0.2.0.dylib</a> <span data-i18n="dlDylib">for LiveContainer</span></li>
+      </ul>
+      <h4 data-i18n="guidesTitle">Step-by-step guides</h4>
+      <ul class="guides">
+        <li><a href="guides/sideloadly/">Sideloadly</a> <span data-i18n="gSideloadly">on a Windows PC or Mac</span></li>
+        <li><a href="guides/livecontainer/">LiveContainer</a> <span data-i18n="gOnDevice">on iPhone</span></li>
+        <li><a href="guides/feather/">Feather</a> <span data-i18n="gOnDevice">on iPhone</span></li>
+        <li><a href="guides/esign/">eSign</a> <span data-i18n="gOnDevice">on iPhone</span></li>
+      </ul>
+      <p class="fine" data-i18n="ipaShots">The screens on this page were taken with iMemEngn injected this way.</p>
+    </div>
+  </div>
+  <div class="notes">
+    <h3 data-i18n="notesTitle">Before you use it</h3>
+    <ul>
+      <li data-i18n="n1">iMemEngn does not bypass anti-cheat. Changing values in online games can get your account banned.</li>
+      <li data-i18n="n4">Some features may not be available, depending on the iOS version, the app and how iMemEngn was installed.</li>
+      <li data-i18n="n3">iMemEngn is beta software. Please report any problems.</li>
+    </ul>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <a href="../list/" data-i18n="fPackages">All packages</a>
+  <a href="../depictions/com.seitanmen.imemengn/" data-i18n="fDetails">Package details and changelog</a>
+  <a href="https://github.com/seitanmen/repo">GitHub</a>
+</footer>
+
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

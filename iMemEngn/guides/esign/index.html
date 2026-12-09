@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Inject iMemEngn with eSign — step-by-step guide</title>
+<meta name="description" content="How to add iMemEngn to a game's IPA with eSign on iPhone, without a jailbreak. Step-by-step screenshots.">
+<meta name="theme-color" content="#E9ECF0">
+<link rel="icon" href="../../../CydiaIcon.png">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/guide.css">
+</head>
+<body>
+<header class="nav">
+  <a class="brand" href="../../"><img src="../../../CydiaIcon.png" alt="" width="28" height="28"><span>iMemEngn</span></a>
+  <a class="btn btn-small" href="../../#no-jailbreak">Install</a>
+</header>
+<main class="guide">
+  <p class="crumb"><a href="../../#no-jailbreak">Install without a jailbreak</a></p>
+  <h1>Inject iMemEngn with eSign</h1>
+  <p class="lead">eSign signs apps on your iPhone and can add libraries while signing. Add iMemEngn's deb, sign the game with your certificate, then install it.</p>
+
+  <h2>Before you start</h2>
+  <ul class="needs">
+    <li><strong>iMemEngn:</strong> <a href="../../../downloads/iMemEngn-0.2.0-inject.deb" download>iMemEngn-0.2.0-inject.deb</a>. eSign also accepts the .dylib. Save it to Files.</li>
+    <li><strong>The game:</strong> a decrypted IPA of the game, saved to Files.</li>
+    <li><strong>Signing:</strong> Your signing certificate: a .p12 file, its password and the matching .mobileprovision.</li>
+  </ul>
+  <p class="callout">iMemEngn runs only inside the game you add it to. It works up to the latest iOS without a jailbreak.
+  Screens: eSign 5.0.2, with iME Arena, a demo game built for testing iMemEngn. Your screens may differ slightly between versions.</p>
+
+  <h2>Steps</h2>
+  <ol class="steps-list">
+    <li>
+      <div class="step-text"><h3>Add your certificate</h3><p>Open <b>Settings</b> and tap <b>Certificate Management</b> to import your .p12 and .mobileprovision. Enter the certificate's password when asked.</p></div>
+      <figure class="shot-frame"><img src="../../../assets/guides/esign/01.jpg" width="600" height="1301" loading="lazy" alt="Step 1: Open Settings and tap Certificate Management to import your .p12 and .mobileprovision. Enter the certificate&#x27;s password when asked."></figure>
+    </li>
+    <li>
+      <div class="step-text"><h3>Import files</h3><p>On the <b>File</b> tab, tap <b>•••</b> and choose <b>Import</b>.</p></div>
+      <figure class="shot-frame"><img src="../../../assets/guides/esign/02.jpg" width="600" height="1301" loading="lazy" alt="Step 2: On the File tab, tap ••• and choose Import."></figure>
+    </li>
+    <li>
+      <div class="step-text"><h3>Choose the IPA, then the deb</h3><p>Pick the game's IPA. Then use <b>Import</b> again for <code>iMemEngn-0.2.0-inject.deb</code>.</p></div>
+      <figure class="shot-frame"><img src="../../../assets/guides/esign/03.jpg" width="600" height="1301" loading="lazy" alt="Step 3: Pick the game&#x27;s IPA. Then use Import again for iMemEngn-0.2.0-inject.deb."></figure>
+    </li>
+    <li>
+      <div class="step-text"><h3>Add the IPA to your apps</h3><p>When eSign asks “Import App Library?”, tap <b>Import</b>.</p></div>
+      <figure class="shot-frame"><img src="../../../assets/guides/esign/04.jpg" width="600" height="1301" loading="lazy" alt="Step 4: When eSign asks “Import App Library?”, tap Import."></figure>
+    </li>
+    <li>
+      <div class="step-text"><h3>Open the library settings</h3><p>Open <b>Settings</b>, then <b>Sign Default Config</b>, and tap <b>Add library (dylib, framework, deb)</b>.</p></div>
+      <figure class="shot-frame"><img src="../../../assets/guides/esign/05.jpg" width="600" height="1301" loading="lazy" alt="Step 5: Open Settings, then Sign Default Config, and tap Add library (dylib, framework, deb)."></figure>
+    </li>
+    <li>
+      <div class="step-text"><h3>Choose the deb</h3><p>Select <code>iMemEngn-0.2.0-inject.deb</code> and tap <b>OK</b>.</p></div>
+      <figure class="shot-frame"><img src="../../../assets/guides/esign/06.jpg" width="600" height="1301" loading="lazy" alt="Step 6: Select iMemEngn-0.2.0-inject.deb and tap OK."></figure>
+    </li>
+    <li>
+      <div class="step-text"><h3>Check the library</h3><p>The deb is listed under Add library. Everything you sign from now on gets iMemEngn, so remove it here after signing the game. The <b>Signature</b> screen has the same section if you would rather add it to one app at a time.</p></div>
+      <figure class="shot-frame"><img src="../../../assets/guides/esign/07.jpg" width="600" height="1301" loading="lazy" alt="Step 7: The deb is listed under Add library. Everything you sign from now on gets iMemEngn, so remove it here after signing the game. The Signature screen has the same section if you would rather add it to one app at a time."></figure>
+    </li>
+    <li>
+      <div class="step-text"><h3>Sign the game</h3><p>On the <b>Apps</b> tab, tap the game and choose <b>Signature</b>. Pick your certificate, sign, and install the signed game from the <b>Signed</b> list.</p></div>
+      <figure class="shot-frame"><img src="../../../assets/guides/esign/08.jpg" width="600" height="1301" loading="lazy" alt="Step 8: On the Apps tab, tap the game and choose Signature. Pick your certificate, sign, and install the signed game from the Signed list."></figure>
+    </li>
+    <li>
+      <div class="step-text"><h3>Open the game</h3><p>The iMemEngn button appears at the right edge of the screen a moment after the game starts. Tap it to open the panel. iMemEngn runs only inside this game.</p></div>
+      <figure class="shot-frame"><img src="../../../assets/guides/esign/09.jpg" width="600" height="1301" loading="lazy" alt="Step 9: The iMemEngn button appears at the right edge of the screen a moment after the game starts. Tap it to open the panel. iMemEngn runs only inside this game."></figure>
+    </li>
+  </ol>
+
+  <section class="guide-foot">
+    <p>Other ways to inject iMemEngn:</p>
+    <div class="other-guides">
+      <a class="btn btn-quiet btn-small" href="../sideloadly/">Sideloadly</a>
+      <a class="btn btn-quiet btn-small" href="../livecontainer/">LiveContainer</a>
+      <a class="btn btn-quiet btn-small" href="../feather/">Feather</a>
+    </div>
+    <p>iMemEngn does not bypass anti-cheat. Changing values in online games can get your account banned.</p>
+  </section>
+</main>
+<footer class="foot">
+  <a href="../../">iMemEngn</a>
+  <a href="../../../list/">All packages</a>
+  <a href="https://github.com/seitanmen/repo">GitHub</a>
+</footer>
+</body>
+</html>

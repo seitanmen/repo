@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Write the step-by-step injection guides: guides/<tool>/index.html.
+"""Write the step-by-step injection guides: iMemEngn/guides/<tool>/index.html.
 
 The images come from tools/make_guides.py (assets/guides/<tool>/NN.jpg); the
 steps here are in the same order. Text is English. Run after changing a guide:
@@ -27,7 +27,7 @@ GUIDES = {
         "needs": [
             "<strong>A computer:</strong> a Windows PC or Mac with Sideloadly. On Windows, Sideloadly also needs "
             "iTunes and iCloud from Apple's website (not the Microsoft Store versions).",
-            f'<strong>iMemEngn:</strong> <a href="../../downloads/{DEB}" download>{DEB}</a>, saved on the computer.',
+            f'<strong>iMemEngn:</strong> <a href="../../../downloads/{DEB}" download>{DEB}</a>, saved on the computer.',
             "<strong>The game:</strong> a decrypted IPA of the game, saved on the computer.",
             "<strong>Your iPhone</strong>, a cable, and an Apple ID to sign with.",
         ],
@@ -161,13 +161,13 @@ PAGE = """<!DOCTYPE html>
 <title>Inject iMemEngn with {title} — step-by-step guide</title>
 <meta name="description" content="How to add iMemEngn to a game's IPA with {title} {where}, without a jailbreak. Step-by-step screenshots.">
 <meta name="theme-color" content="#E9ECF0">
-<link rel="icon" href="../../CydiaIcon.png">
-<link rel="stylesheet" href="../../assets/site.css">
-<link rel="stylesheet" href="../../assets/guide.css">
+<link rel="icon" href="../../../CydiaIcon.png">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/guide.css">
 </head>
 <body>
 <header class="nav">
-  <a class="brand" href="../../"><img src="../../CydiaIcon.png" alt="" width="28" height="28"><span>iMemEngn</span></a>
+  <a class="brand" href="../../"><img src="../../../CydiaIcon.png" alt="" width="28" height="28"><span>iMemEngn</span></a>
   <a class="btn btn-small" href="../../#no-jailbreak">Install</a>
 </header>
 <main class="guide">
@@ -197,7 +197,7 @@ PAGE = """<!DOCTYPE html>
 </main>
 <footer class="foot">
   <a href="../../">iMemEngn</a>
-  <a href="../../list/">All packages</a>
+  <a href="../../../list/">All packages</a>
   <a href="https://github.com/seitanmen/repo">GitHub</a>
 </footer>
 </body>
@@ -206,7 +206,7 @@ PAGE = """<!DOCTYPE html>
 
 STEP = """    <li{li_class}>
       <div class="step-text"><h3>{title}</h3>{body}</div>
-      <figure class="{fig_class}"><img src="../../assets/guides/{tool}/{n:02d}.jpg" width="{w}" height="{h}" loading="lazy" alt="{alt}"></figure>
+      <figure class="{fig_class}"><img src="../../../assets/guides/{tool}/{n:02d}.jpg" width="{w}" height="{h}" loading="lazy" alt="{alt}"></figure>
     </li>"""
 
 
@@ -231,7 +231,7 @@ def step_html(tool, n, title, body):
     phone = w == 600
     # Phone screens sit in an iPhone frame; desktop windows don't. Wide windows get the full width.
     li_class = "" if phone else (' class="desk"' if h >= w else ' class="wide"')
-    fig_class = "shot-frame" if phone else "shot-frame wide-frame"
+    fig_class = "shot-frame" if phone else "wide-frame"
     return STEP.format(title=html.escape(title), body=body, tool=tool, n=n, w=w, h=h,
                        li_class=li_class, fig_class=fig_class,
                        alt=html.escape(f"Step {n}: {strip_tags(body)}"))
@@ -239,7 +239,7 @@ def step_html(tool, n, title, body):
 
 def needs_html(g):
     items = g.get("needs") or [
-        f'<strong>iMemEngn:</strong> <a href="../../downloads/{g["file"]}" download>{g["file"]}</a>. '
+        f'<strong>iMemEngn:</strong> <a href="../../../downloads/{g["file"]}" download>{g["file"]}</a>. '
         f'{g["file_note"]} Save it to Files.',
         "<strong>The game:</strong> a decrypted IPA of the game, saved to Files.",
         f'<strong>Signing:</strong> {g["cert"]}',
@@ -258,13 +258,13 @@ def main():
     for tool, g in GUIDES.items():
         steps = "\n".join(step_html(tool, i, t, b) for i, (t, b) in enumerate(g["steps"], 1))
         others = "\n".join(f'      <a class="btn btn-quiet btn-small" href="../{k}/">{v}</a>'
-                           for k, v in ALL if k != tool and (k in GUIDES or (ROOT / "guides" / k).is_dir()))
-        out = ROOT / "guides" / tool
+                           for k, v in ALL if k != tool and (k in GUIDES or (ROOT / "iMemEngn" / "guides" / k).is_dir()))
+        out = ROOT / "iMemEngn" / "guides" / tool
         out.mkdir(parents=True, exist_ok=True)
         (out / "index.html").write_text(PAGE.format(
             title=g["title"], where=g.get("where", "on iPhone"), lead=g["lead"], needs=needs_html(g),
             shown=g["shown"], steps=steps, others=others))
-        print(f"guides/{tool}/index.html: {len(g['steps'])} steps")
+        print(f"iMemEngn/guides/{tool}/index.html: {len(g['steps'])} steps")
 
 
 if __name__ == "__main__":
