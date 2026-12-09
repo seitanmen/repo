@@ -1,59 +1,59 @@
 Package: com.seitanmen.imemengn.roothide
 Name: iMemEngn (roothide)
-Version: 0.2.0-1
+Version: 0.2.1
 Architecture: iphoneos-arm64e
 Section: Tweaks
 Depends: mobilesubstrate, preferenceloader
 Maintainer: seitanmen
 Author: seitanmen
 Description: In-app memory editor and game tools: search, pointers, cheat tables, IL2CPP, patches, speed, touch, Lua and location (beta)
-Homepage: https://seitanmen.github.io/repo/
+Homepage: https://seitanmen.github.io/repo/iMemEngn/
 Depiction: https://seitanmen.github.io/repo/depictions/com.seitanmen.imemengn.roothide/
 SileoDepiction: https://seitanmen.github.io/repo/depictions/com.seitanmen.imemengn.roothide/depiction.json
 Icon: https://seitanmen.github.io/repo/assets/imemengn.png
 Installed-Size: 2219
-Filename: debs/com.seitanmen.imemengn.roothide_0.2.0-1_iphoneos-arm64e.deb
-Size: 808634
-MD5sum: 79bbc27d1df5512acd29dd9d4ebe3e7d
-SHA1: 8cbd06414527d058d12075b31a4f54e80fea595d
-SHA256: 6ce99d77517102e405c09cc68071e88b21f4a4544316a8959714a9279679625a
+Filename: debs/com.seitanmen.imemengn.roothide_0.2.1_iphoneos-arm64e.deb
+Size: 808474
+MD5sum: d8a03edad0fca92ca9c7db49760e4cb9
+SHA1: 244763727e50524d87ccf2392d3ae43a4466cac7
+SHA256: 12b68ca1774fb987b3487918379b19548f58da14b7f4be1b533693e68ca17b05
 
 Package: com.seitanmen.imemengn
 Name: iMemEngn (rootful)
-Version: 0.2.0
+Version: 0.2.1
 Architecture: iphoneos-arm
 Section: Tweaks
 Depends: mobilesubstrate, preferenceloader
 Maintainer: seitanmen
 Author: seitanmen
 Description: In-app memory editor and game tools: search, pointers, cheat tables, IL2CPP, patches, speed, touch, Lua and location (beta)
-Homepage: https://seitanmen.github.io/repo/
+Homepage: https://seitanmen.github.io/repo/iMemEngn/
 Depiction: https://seitanmen.github.io/repo/depictions/com.seitanmen.imemengn/
 SileoDepiction: https://seitanmen.github.io/repo/depictions/com.seitanmen.imemengn/depiction.json
 Icon: https://seitanmen.github.io/repo/assets/imemengn.png
 Installed-Size: 2219
-Filename: debs/com.seitanmen.imemengn_0.2.0_iphoneos-arm.deb
-Size: 808630
-MD5sum: 623d04fac09d62639e566edb078a8dd7
-SHA1: 01e9648e75da3a3b42dcf97b63b3130a26ff9bc9
-SHA256: 2172d24e0b731005d5a55a10c13ecadeb5c517302bf890664f83b72e8bc645b7
+Filename: debs/com.seitanmen.imemengn_0.2.1_iphoneos-arm.deb
+Size: 808464
+MD5sum: 9229c84614f66fbb094b9cbc38a96229
+SHA1: 6ba34a7afa3fb1c5f25a747994345e9f482e47de
+SHA256: 2ddfa0b20d54e0048e3e9f0f9ddde7e9d427e59cbced84820af521f3a2e8da0e
 
 Package: com.seitanmen.imemengn
 Name: iMemEngn (rootless)
-Version: 0.2.0
+Version: 0.2.1
 Architecture: iphoneos-arm64
 Section: Tweaks
 Depends: mobilesubstrate, preferenceloader
 Maintainer: seitanmen
 Author: seitanmen
 Description: In-app memory editor and game tools: search, pointers, cheat tables, IL2CPP, patches, speed, touch, Lua and location (beta)
-Homepage: https://seitanmen.github.io/repo/
+Homepage: https://seitanmen.github.io/repo/iMemEngn/
 Depiction: https://seitanmen.github.io/repo/depictions/com.seitanmen.imemengn/
 SileoDepiction: https://seitanmen.github.io/repo/depictions/com.seitanmen.imemengn/depiction.json
 Icon: https://seitanmen.github.io/repo/assets/imemengn.png
 Installed-Size: 2219
-Filename: debs/com.seitanmen.imemengn_0.2.0_iphoneos-arm64.deb
-Size: 808692
-MD5sum: e4b6dcaa23ae7b8a4fcffb76542ecd60
-SHA1: 13d66d1f91d13545940881d38292562c9c84b403
-SHA256: d23893f652e303fac40dc824a410dfc476e1da4925df2e2066f21f39c1364092
+Filename: debs/com.seitanmen.imemengn_0.2.1_iphoneos-arm64.deb
+Size: 808524
+MD5sum: 1e47e943ecc869c6f3aad244f2dd75f9
+SHA1: 770478eaa579842b45a1f0989f663d954bd79964
+SHA256: 818b6d8e8b4a3e220cbd98220a69e8353c814528dc3b7e75d149133419357322

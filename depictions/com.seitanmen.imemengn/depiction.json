@@ -66,7 +66,7 @@
         {
           "class": "DepictionTableTextView",
           "title": "Version",
-          "text": "0.2.0"
+          "text": "0.2.1"
         },
         {
           "class": "DepictionTableTextView",
@@ -85,6 +85,16 @@
       "class": "DepictionStackView",
       "tintColor": "#FFAA1F",
       "views": [
+        {
+          "class": "DepictionSubheaderView",
+          "title": "0.2.1",
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- Fix: in landscape on iPad, the game no longer stops responding to touches while iMemEngn is loaded",
+          "tintColor": "#FFAA1F"
+        },
         {
           "class": "DepictionSubheaderView",
           "title": "0.2.0",

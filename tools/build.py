@@ -45,6 +45,10 @@ IME_FEATURES = [
     "English and Japanese UI",
 ]
 IME_CHANGELOG = [
+    ("0.2.1", [
+        "Fix: in landscape on iPad, the game no longer stops responding to "
+        "touches while iMemEngn is loaded",
+    ]),
     ("0.2.0", [
         "First public release on this repo",
         "Location spoofing, speed, touch, Lua and IL2CPP tools",
@@ -87,10 +91,10 @@ PACKAGES_META = {
     },
     "com.seitanmen.imemengn.roothide": {
         "features": IME_FEATURES,
-        "changelog": [("0.2.0-1", [
+        "changelog": IME_CHANGELOG[:1] + [("0.2.0-1", [
             "Fix the install location: files now go to the roothide jbroot's "
             "Library folders, so the tweak and its settings load",
-        ])] + IME_CHANGELOG,
+        ])] + IME_CHANGELOG[1:],
         "shots": IME_SHOTS, "note": IME_NOTE, "note_ja": IME_NOTE_JA,
         "icon": "assets/imemengn.png",
     },
