@@ -1,6 +1,6 @@
 Package: com.seitanmen.ninokuni00.imemengn.roothide
 Name: iMemEngn (roothide)
-Version: 0.2.0
+Version: 0.2.0-1
 Architecture: iphoneos-arm64e
 Section: Tweaks
 Depends: mobilesubstrate, preferenceloader
@@ -12,11 +12,11 @@ Depiction: https://seitanmen.github.io/repo/depictions/com.seitanmen.ninokuni00.
 SileoDepiction: https://seitanmen.github.io/repo/depictions/com.seitanmen.ninokuni00.imemengn.roothide/depiction.json
 Icon: https://seitanmen.github.io/repo/assets/imemengn.png
 Installed-Size: 2219
-Filename: debs/com.seitanmen.ninokuni00.imemengn.roothide_0.2.0_iphoneos-arm64e.deb
-Size: 808736
-MD5sum: 64e2b5f91d2f4e439d339a8e0ec1501c
-SHA1: 3b79a39bd61db6f2b91dc9912e2b871c1b102dbe
-SHA256: 916e9135ebb6d07490c3d49a8245ccb3141643f4e79bd2220b1cbe36469152bd
+Filename: debs/com.seitanmen.ninokuni00.imemengn.roothide_0.2.0-1_iphoneos-arm64e.deb
+Size: 808690
+MD5sum: 8ec61aed0849b548947cd3312daad42a
+SHA1: fbd89b48e18cf400fd197c7bc964292b8faf6e26
+SHA256: 8de0a54161467bc8dc75149fba175344cf8437620dfd0cb3d29eb85728f3aae2
 
 Package: com.seitanmen.ninokuni00.imemengn
 Name: iMemEngn (rootful)

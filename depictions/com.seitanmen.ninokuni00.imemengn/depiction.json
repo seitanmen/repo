@@ -47,7 +47,7 @@
         },
         {
           "class": "DepictionMarkdownView",
-          "markdown": "Works inside the game's own process. Anti-cheat evasion is not included; features the OS does not allow show \"not available\".\n\n**Status:** beta. Real-device testing is still in progress. Rootless is the main build; the rootful and roothide builds have not been tried on a device yet — please report issues.\n\nWithout a jailbreak, inject the dylib into the game's IPA and re-sign it (e.g. with Sideloadly) instead of using this repo.",
+          "markdown": "Works inside the game's own process. Anti-cheat evasion is not included; features the OS does not allow show \"not available\".\n\n**Status:** beta. Real-device testing is still in progress. Rootless is the main build. The roothide build installs with Irisin on iOS 27; the rootful build has not been tried on a device yet. Please report issues.\n\nWithout a jailbreak, inject the dylib into the game's IPA and re-sign it (e.g. with Sideloadly) instead of using this repo.",
           "tintColor": "#FFAA1F"
         },
         {
@@ -57,7 +57,7 @@
         },
         {
           "class": "DepictionMarkdownView",
-          "markdown": "ゲーム自身のプロセス内で動作します。アンチチート回避は含みません。OS が許可しない機能は「この環境では使えません」と表示されます。\n\nベータ版です。実機での確認はまだ途中です。rootless 版が主な対象で、rootful 版と roothide 版は実機でまだ一度も試していません。\n\n非脱獄環境では、この repo ではなく dylib を IPA に同梱して再署名（Sideloadly など）してください。",
+          "markdown": "ゲーム自身のプロセス内で動作します。アンチチート回避は含みません。OS が許可しない機能は「この環境では使えません」と表示されます。\n\nベータ版です。実機での確認はまだ途中です。rootless 版が主な対象です。roothide 版は iOS 27 の Irisin でインストールを確認、rootful 版は実機でまだ試していません。\n\n非脱獄環境では、この repo ではなく dylib を IPA に同梱して再署名（Sideloadly など）してください。",
           "tintColor": "#FFAA1F"
         },
         {

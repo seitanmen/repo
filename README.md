@@ -13,7 +13,7 @@ An apt repository for jailbroken iOS, served with GitHub Pages.
 | --- | --- |
 | iMemEngn — in-app memory editor and game tools (beta) | rootless (`iphoneos-arm64`), rootful (`iphoneos-arm`), roothide (`iphoneos-arm64e`) |
 
-The rootful and roothide builds have not been tried on a real device yet.
+The rootless build is the main one. The roothide build installs with Irisin on iOS 27; the rootful build has not been tried on a device yet.
 
 ## Updating the repo
 
@@ -27,7 +27,10 @@ The rootful and roothide builds have not been tried on a real device yet.
    ```
 
    This writes `Packages` (plain, `.gz`, `.bz2`, `.xz`, and `.zst` when
-   `zstd` is installed), `Release`, the depictions and `index.html`.
+   `zstd` is installed), `Release`, the depictions and the package list
+   `list/index.html`. The root `index.html` is the hand-written product
+   page (`assets/site.css`, `assets/site.js`, screens in `assets/site/`)
+   and is not generated.
 4. Commit and push. GitHub Pages serves the `main` branch root.
 
 `tools/make_icons.py` redraws `CydiaIcon.png`, the package icon and the
@@ -40,5 +43,6 @@ Sileo header (needs Pillow).
 脱獄 iOS 向けの apt リポジトリです。GitHub Pages で配信しています。
 
 - Sileo などに `https://seitanmen.github.io/repo/` を追加してください。
-- iMemEngn はベータ版です。rootful 版と roothide 版は実機でまだ試していません。
+- iMemEngn はベータ版です。roothide 版は iOS 27 の Irisin でインストールを確認、rootful 版は実機でまだ試していません。
+- トップページ（`index.html`）は手書きの紹介ページです。パッケージ一覧は `list/` に生成されます。
 - 更新手順: `debs/` に deb を置く → `python3 tools/build.py` → コミットして push。

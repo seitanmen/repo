@@ -2,7 +2,8 @@
 """Rebuild the apt index for this repo from the .deb files in debs/.
 
 Writes Packages (+ .gz/.bz2/.xz/.zst), Release, the Sileo/HTML
-depictions and the landing page. Run from anywhere:
+depictions and the package list (list/index.html). The root
+index.html is the hand-written product page and is left alone. Run from anywhere:
 
     python3 tools/build.py
 
@@ -10,6 +11,7 @@ Needs only the Python standard library. `zstd` on PATH is used for
 Packages.zst when present; otherwise that file is skipped.
 """
 import bz2
+import functools
 import gzip
 import hashlib
 import html
@@ -59,16 +61,18 @@ IME_NOTE = (
     "Works inside the game's own process. Anti-cheat evasion is not "
     "included; features the OS does not allow show \"not available\".\n\n"
     "**Status:** beta. Real-device testing is still in progress. Rootless "
-    "is the main build; the rootful and roothide builds have not been "
-    "tried on a device yet — please report issues.\n\n"
+    "is the main build. The roothide build installs with Irisin on iOS 27; "
+    "the rootful build has not been tried on a device yet. Please report "
+    "issues.\n\n"
     "Without a jailbreak, inject the dylib into the game's IPA and "
     "re-sign it (e.g. with Sideloadly) instead of using this repo."
 )
 IME_NOTE_JA = (
     "ゲーム自身のプロセス内で動作します。アンチチート回避は含みません。"
     "OS が許可しない機能は「この環境では使えません」と表示されます。\n\n"
-    "ベータ版です。実機での確認はまだ途中です。rootless 版が主な対象で、"
-    "rootful 版と roothide 版は実機でまだ一度も試していません。\n\n"
+    "ベータ版です。実機での確認はまだ途中です。rootless 版が主な対象です。"
+    "roothide 版は iOS 27 の Irisin でインストールを確認、rootful 版は実機で"
+    "まだ試していません。\n\n"
     "非脱獄環境では、この repo ではなく dylib を IPA に同梱して再署名"
     "（Sideloadly など）してください。"
 )
@@ -80,7 +84,11 @@ PACKAGES_META = {
         "icon": "assets/imemengn.png",
     },
     "com.seitanmen.ninokuni00.imemengn.roothide": {
-        "features": IME_FEATURES, "changelog": IME_CHANGELOG,
+        "features": IME_FEATURES,
+        "changelog": [("0.2.0-1", [
+            "Fix the install location: files now go to the roothide jbroot's "
+            "Library folders, so the tweak and its settings load",
+        ])] + IME_CHANGELOG,
         "shots": IME_SHOTS, "note": IME_NOTE, "note_ja": IME_NOTE_JA,
         "icon": "assets/imemengn.png",
     },
@@ -165,11 +173,49 @@ def format_stanza(fields):
     return "".join(f"{k}: {fields[k]}\n" for k in keys)
 
 
-def version_key(v):
-    out = []
-    for part in v.replace("-", ".").replace("~", ".").split("."):
-        out.append((0, int(part), "") if part.isdigit() else (1, 0, part))
-    return out
+def _order(c):
+    # dpkg: "~" sorts before everything (even the end of the string), letters before other symbols.
+    if c == "~":
+        return -1
+    if c.isalpha():
+        return ord(c)
+    return ord(c) + 256
+
+
+def _cmp_part(a, b):
+    """Compare an upstream version or a Debian revision the way dpkg does."""
+    a, b = list(a), list(b)
+    while a or b:
+        while (a and not a[0].isdigit()) or (b and not b[0].isdigit()):
+            ca = _order(a.pop(0)) if a and not a[0].isdigit() else 0
+            cb = _order(b.pop(0)) if b and not b[0].isdigit() else 0
+            if ca != cb:
+                return (ca > cb) - (ca < cb)
+        na = nb = 0
+        while a and a[0].isdigit():
+            na = na * 10 + int(a.pop(0))
+        while b and b[0].isdigit():
+            nb = nb * 10 + int(b.pop(0))
+        if na != nb:
+            return (na > nb) - (na < nb)
+    return 0
+
+
+def _split(v):
+    epoch, _, rest = v.partition(":") if ":" in v else ("0", "", v)
+    upstream, _, revision = rest.rpartition("-") if "-" in rest else (rest, "", "")
+    return int(epoch or 0), upstream, revision
+
+
+def compare_versions(x, y):
+    ex, ux, rx = _split(x)
+    ey, uy, ry = _split(y)
+    if ex != ey:
+        return (ex > ey) - (ex < ey)
+    return _cmp_part(ux, uy) or _cmp_part(rx, ry)
+
+
+version_key = functools.cmp_to_key(compare_versions)
 
 
 def write_compressed(raw):
@@ -356,12 +402,12 @@ def landing(groups):
         if len({x["Architecture"] for x in versions}) > 1:
             name = name.split(" (")[0]  # one row covers rootful + rootless
         rows.append(
-            f'<div class="card"><a class="pkg" href="depictions/{e(pkg_id)}/">'
-            f'<img src="{icon}" alt=""><div><b>{e(name)}</b>'
+            f'<div class="card"><a class="pkg" href="../depictions/{e(pkg_id)}/">'
+            f'<img src="../{icon}" alt=""><div><b>{e(name)}</b>'
             f'<span>{e(v["Version"])} · {e(archs)}</span></div></a></div>')
     url = BASE_URL
     body = f"""
-<div class="hero"><img src="CydiaIcon.png" alt="">
+<div class="hero"><img src="../CydiaIcon.png" alt="">
 <div><h1>{e(REPO_NAME)}</h1>
 <p class="sub">Tweaks for jailbroken iOS · 脱獄 iOS 向け tweak</p></div></div>
 <div class="btns">
@@ -373,7 +419,7 @@ def landing(groups):
 <h2>Packages</h2>
 {''.join(rows)}
 """
-    return page(REPO_NAME, body, 0)
+    return page(REPO_NAME + " packages", body, 1)
 
 
 def main():
@@ -393,8 +439,9 @@ def main():
         groups.setdefault(pkg_id, []).append(info)
     for versions in groups.values():
         versions.sort(key=lambda v: version_key(v["Version"]), reverse=True)
+    # Newest first within each package, so clients and depictions agree on the latest version.
 
-    raw = "\n".join(format_stanza(i) for i in infos).encode()
+    raw = "\n".join(format_stanza(i) for vs in groups.values() for i in vs).encode()
     write_release(write_compressed(raw))
 
     for pkg_id, versions in groups.items():
@@ -405,7 +452,9 @@ def main():
             sileo_depiction(pkg_id, versions, meta),
             ensure_ascii=False, indent=2) + "\n")
         (out / "index.html").write_text(html_depiction(pkg_id, versions, meta))
-    (ROOT / "index.html").write_text(landing(groups))
+    # index.html at the root is the hand-written product page (not generated).
+    (ROOT / "list").mkdir(exist_ok=True)
+    (ROOT / "list" / "index.html").write_text(landing(groups))
     (ROOT / ".nojekyll").write_text("")
     for info in infos:
         print(f"{info['Package']} {info['Version']} {info['Architecture']}")
