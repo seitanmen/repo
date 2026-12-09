@@ -149,7 +149,8 @@ html:lang(ja) .ways > div { grid-template-columns: 6rem 1fr; }
    The screen sits under the frame, which covers its corners and has the Dynamic Island. */
 .phone {
   position: relative; margin: 0;
-  height: var(--phone-h); aspect-ratio: 779 / 1600;
+  --ph: var(--phone-h);
+  height: var(--ph); aspect-ratio: 779 / 1600;
   filter: drop-shadow(0 30px 34px rgba(20,25,34,.32));
 }
 .phone::after, .tablet::after {
@@ -158,35 +159,49 @@ html:lang(ja) .ways > div { grid-template-columns: 6rem 1fr; }
 }
 .phone-screen {
   position: absolute; left: 4.4857%; top: 1.8825%; width: 91.1833%; height: 96.2349%;
-  overflow: hidden; border-radius: calc(var(--phone-h) * .06); background: #000;
+  overflow: hidden; border-radius: calc(var(--ph) * .06); background: #000;
 }
 /* iPad mini in landscape: as wide as the stage allows, never taller than it would be at the phone's height. */
 .tablet {
   position: relative; margin: 0;
-  width: var(--tablet-w); aspect-ratio: 1600 / 1102;
+  --tw: var(--tablet-w);
+  width: var(--tw); aspect-ratio: 1600 / 1102;
   filter: drop-shadow(0 30px 34px rgba(20,25,34,.26));
 }
 .tablet::after { background-image: url(frames/ipad-mini-landscape.png); }
 .tablet-screen {
   position: absolute; left: 4.9402%; top: 6.9444%; width: 90.2789%; height: 86.1111%;
-  overflow: hidden; border-radius: calc(var(--tablet-w) * .022); background: #000;
+  overflow: hidden; border-radius: calc(var(--tw) * .022); background: #000;
 }
 .tablet .shot { object-fit: cover; }
 
 /* Both devices share the stage. In the hero they stand side by side, the iPhone on the left in front
    of the iPad; past the hero only the visitor's kind of device stays (data-device, set by site.js).
-   The stage is a size container so the devices can be placed against its edges (cqw). */
-.stage { container-type: size; --tablet-w: min(100cqw - 2rem, calc(var(--phone-h) * 1.452)); }
+   The stage is a size container so the devices can be placed against its edges (cqw).
+   In the hero both are drawn at the same real-world scale: --hero-h is the iPhone's height, and the
+   iPad mini is 195.4 mm wide to the iPhone 15 Pro's 146.6 mm tall (x1.333). The pair spans 1.6 x --hero-h
+   (iPhone .487 + iPad 1.333, overlapping by .22) and is centred in the stage. --ph / --tw are
+   registered so the change of size animates. */
+@property --ph { syntax: "<length>"; inherits: true; initial-value: 0px; }
+@property --tw { syntax: "<length>"; inherits: true; initial-value: 0px; }
+.stage {
+  container-type: size;
+  --tablet-w: min(100cqw - 2rem, calc(var(--phone-h) * 1.452));
+  --hero-h: min(var(--phone-h) * .72, (100cqw - 1rem) / 1.6);
+}
 .phone, .tablet {
   grid-area: 1 / 1;
-  transition: translate .8s cubic-bezier(.2, .7, .2, 1), scale .8s cubic-bezier(.2, .7, .2, 1), opacity .5s ease;
+  --ease: cubic-bezier(.2, .7, .2, 1);
+  transition: translate .8s var(--ease), scale .8s var(--ease), --ph .8s var(--ease), --tw .8s var(--ease), opacity .5s ease;
 }
 .phone { z-index: 1; }
 .stage.is-hero .phone {
-  scale: .72; translate: calc(-50cqw + var(--phone-h) * .175) calc(var(--phone-h) * .06);
+  --ph: var(--hero-h);
+  translate: calc(var(--hero-h) * -.5565) calc(var(--hero-h) * .05);
 }
 .stage.is-hero .tablet {
-  scale: .8; translate: calc(50cqw - var(--tablet-w) * .4) calc(var(--phone-h) * -.08);
+  --tw: calc(var(--hero-h) * 1.333);
+  translate: calc(var(--hero-h) * .1335) calc(var(--hero-h) * -.09);
 }
 [data-device="iphone"] .stage:not(.is-hero) .tablet { opacity: 0; translate: 30cqw 0; scale: .8; }
 [data-device="ipad"] .stage:not(.is-hero) .phone { opacity: 0; translate: -30cqw 0; scale: .8; }
@@ -275,8 +290,6 @@ html:lang(ja) .ways > div { grid-template-columns: 6rem 1fr; }
     margin: 0 -1.25rem; /* full-bleed so text slides under it */
   }
   .readout-value { font-size: clamp(5rem, 26vw, 9rem); }
-  .stage.is-hero .phone { scale: .62; translate: calc(-50cqw + var(--phone-h) * .16) calc(var(--phone-h) * .05); }
-  .stage.is-hero .tablet { scale: .78; translate: calc(50cqw - var(--tablet-w) * .39 - 2px) calc(var(--phone-h) * -.07); }
   .steps { grid-row: 2; position: relative; z-index: 1; }
   .step {
     min-height: 72vh; justify-content: flex-start; max-width: none;
