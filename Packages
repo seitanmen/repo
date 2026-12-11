@@ -1,9 +1,11 @@
 Package: com.seitanmen.imemengn.roothide
 Name: iMemEngn (roothide)
-Version: 0.2.1
+Version: 0.2.2
 Architecture: iphoneos-arm64e
 Section: Tweaks
 Depends: mobilesubstrate, preferenceloader
+Conflicts: com.seitanmen.ninokuni00.imemengn, com.seitanmen.ninokuni00.imemengn.roothide
+Replaces: com.seitanmen.ninokuni00.imemengn, com.seitanmen.ninokuni00.imemengn.roothide
 Maintainer: seitanmen
 Author: seitanmen
 Description: In-app memory editor and game tools: search, pointers, cheat tables, IL2CPP, patches, speed, touch, Lua and location (beta)
@@ -11,19 +13,21 @@ Homepage: https://seitanmen.github.io/repo/iMemEngn/
 Depiction: https://seitanmen.github.io/repo/depictions/com.seitanmen.imemengn.roothide/
 SileoDepiction: https://seitanmen.github.io/repo/depictions/com.seitanmen.imemengn.roothide/depiction.json
 Icon: https://seitanmen.github.io/repo/assets/imemengn.png
-Installed-Size: 2219
-Filename: debs/com.seitanmen.imemengn.roothide_0.2.1_iphoneos-arm64e.deb
-Size: 808474
-MD5sum: d8a03edad0fca92ca9c7db49760e4cb9
-SHA1: 244763727e50524d87ccf2392d3ae43a4466cac7
-SHA256: 12b68ca1774fb987b3487918379b19548f58da14b7f4be1b533693e68ca17b05
+Installed-Size: 7079
+Filename: debs/com.seitanmen.imemengn.roothide_0.2.2_iphoneos-arm64e.deb
+Size: 2467564
+MD5sum: c32e1171bf90f4a123fa86a4e6268ee7
+SHA1: e27057397e60fe586854e90206dd48ce1fc843b5
+SHA256: b28bbfcc8afb4cace8e881fe6e708a49ad38456349fcaa49dc645432f3a54803
 
 Package: com.seitanmen.imemengn
 Name: iMemEngn (rootful)
-Version: 0.2.1
+Version: 0.2.2
 Architecture: iphoneos-arm
 Section: Tweaks
 Depends: mobilesubstrate, preferenceloader
+Conflicts: com.seitanmen.ninokuni00.imemengn, com.seitanmen.ninokuni00.imemengn.roothide
+Replaces: com.seitanmen.ninokuni00.imemengn, com.seitanmen.ninokuni00.imemengn.roothide
 Maintainer: seitanmen
 Author: seitanmen
 Description: In-app memory editor and game tools: search, pointers, cheat tables, IL2CPP, patches, speed, touch, Lua and location (beta)
@@ -31,19 +35,21 @@ Homepage: https://seitanmen.github.io/repo/iMemEngn/
 Depiction: https://seitanmen.github.io/repo/depictions/com.seitanmen.imemengn/
 SileoDepiction: https://seitanmen.github.io/repo/depictions/com.seitanmen.imemengn/depiction.json
 Icon: https://seitanmen.github.io/repo/assets/imemengn.png
-Installed-Size: 2219
-Filename: debs/com.seitanmen.imemengn_0.2.1_iphoneos-arm.deb
-Size: 808464
-MD5sum: 9229c84614f66fbb094b9cbc38a96229
-SHA1: 6ba34a7afa3fb1c5f25a747994345e9f482e47de
-SHA256: 2ddfa0b20d54e0048e3e9f0f9ddde7e9d427e59cbced84820af521f3a2e8da0e
+Installed-Size: 7079
+Filename: debs/com.seitanmen.imemengn_0.2.2_iphoneos-arm.deb
+Size: 2467562
+MD5sum: c2a457172a9a4d86701a023600edae33
+SHA1: 8304094fc907b4cdeb46ae42cf530763b4a3984a
+SHA256: ac2de7eb825bfa2106f7a86edaf926cbb69ba221009c9743d28cb76ffa6a17ed
 
 Package: com.seitanmen.imemengn
 Name: iMemEngn (rootless)
-Version: 0.2.1
+Version: 0.2.2
 Architecture: iphoneos-arm64
 Section: Tweaks
 Depends: mobilesubstrate, preferenceloader
+Conflicts: com.seitanmen.ninokuni00.imemengn, com.seitanmen.ninokuni00.imemengn.roothide
+Replaces: com.seitanmen.ninokuni00.imemengn, com.seitanmen.ninokuni00.imemengn.roothide
 Maintainer: seitanmen
 Author: seitanmen
 Description: In-app memory editor and game tools: search, pointers, cheat tables, IL2CPP, patches, speed, touch, Lua and location (beta)
@@ -51,9 +57,9 @@ Homepage: https://seitanmen.github.io/repo/iMemEngn/
 Depiction: https://seitanmen.github.io/repo/depictions/com.seitanmen.imemengn/
 SileoDepiction: https://seitanmen.github.io/repo/depictions/com.seitanmen.imemengn/depiction.json
 Icon: https://seitanmen.github.io/repo/assets/imemengn.png
-Installed-Size: 2219
-Filename: debs/com.seitanmen.imemengn_0.2.1_iphoneos-arm64.deb
-Size: 808524
-MD5sum: 1e47e943ecc869c6f3aad244f2dd75f9
-SHA1: 770478eaa579842b45a1f0989f663d954bd79964
-SHA256: 818b6d8e8b4a3e220cbd98220a69e8353c814528dc3b7e75d149133419357322
+Installed-Size: 7079
+Filename: debs/com.seitanmen.imemengn_0.2.2_iphoneos-arm64.deb
+Size: 2467576
+MD5sum: 28ca45a7fc02d4bdb376c0ee9cc6cc4f
+SHA1: 9e32b028c49f92dc8e01d926a871f22c22d38b57
+SHA256: b5099c49578ca3f1b2fffa51a8f42b53d98d0ba51d74b764f64ca9d76558c089

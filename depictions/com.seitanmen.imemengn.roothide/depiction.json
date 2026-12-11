@@ -16,7 +16,7 @@
         },
         {
           "class": "DepictionMarkdownView",
-          "markdown": "- Memory search: exact / unknown / range / group, I8–F64, XOR (ObscuredInt-style), text and AoB\n- Pointer scanner, memory viewer, watchpoints (find what writes)\n- Cheat tables, offset patcher and ARM64 disassembler\n- IL2CPP class / field / method browser for Unity games\n- Game speed (Unity timeScale, display link, clock)\n- Touch record & playback\n- Lua scripts with a GameGuardian-compatible gg.* API\n- Location spoofing with routes, map HUD and joystick\n- English and Japanese UI",
+          "markdown": "- Memory search: exact / unknown / range / group, I8–F64, XOR (ObscuredInt-style), text and AoB\n- Pointer scanner, memory viewer, watchpoints (find what writes)\n- Cheat tables, offset patcher and ARM64 disassembler\n- IL2CPP class / field / method browser for Unity games\n- Game speed (Unity timeScale, display link, clock)\n- Touch record & playback\n- Lua scripts with a GameGuardian-compatible gg.* API, their own cheat menus, and an editor with suggestions and error checks\n- Location spoofing with routes, map HUD and joystick\n- English and Japanese UI",
           "tintColor": "#FFAA1F"
         },
         {
@@ -66,7 +66,7 @@
         {
           "class": "DepictionTableTextView",
           "title": "Version",
-          "text": "0.2.1"
+          "text": "0.2.2"
         },
         {
           "class": "DepictionTableTextView",
@@ -85,6 +85,16 @@
       "class": "DepictionStackView",
       "tintColor": "#FFAA1F",
       "views": [
+        {
+          "class": "DepictionSubheaderView",
+          "title": "0.2.2",
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- Lua scripts can make their own cheat menu (ime.menu) with toggles, inputs and buttons; its values are kept across launches, and a script can run at app launch\n- Lua editor in the style of VS Code: suggestions with documentation, inline completion, parameter hints, error and typo highlighting, quick fixes and a Problems list\n- GameGuardian functions that iMemEngn doesn't have are reported with their ime.* alternative, and the editor rewrites gg.* to ime.*; new ime.pause / ime.resume\n- Pause the game from the Quick Bar and the Speed tab; the game pauses while the panel is open and counts down before resuming\n- Free Orb placement, vertical Quick Bar, four-finger tap to unhide\n- New tools: Files & Libraries, App Cleaner and Device Spoof\n- Memory: a write test to find the source value; more search, freeze, viewer, table, touch and location options\n- IL2CPP: save fields as chains that survive restarts, show array elements\n- Paste without iOS's \"Allow Paste\" prompt\n- arm64e build, so the tweak also loads into Apple's apps; Settings icon\n- The tweak is now two files, iMemEngn_Core.dylib and iMemEngn_UI.dylib",
+          "tintColor": "#FFAA1F"
+        },
         {
           "class": "DepictionSubheaderView",
           "title": "0.2.1",

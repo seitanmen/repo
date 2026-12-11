@@ -40,11 +40,29 @@ IME_FEATURES = [
     "IL2CPP class / field / method browser for Unity games",
     "Game speed (Unity timeScale, display link, clock)",
     "Touch record & playback",
-    "Lua scripts with a GameGuardian-compatible gg.* API",
+    "Lua scripts with a GameGuardian-compatible gg.* API, their own cheat menus, and an editor with suggestions and error checks",
     "Location spoofing with routes, map HUD and joystick",
     "English and Japanese UI",
 ]
 IME_CHANGELOG = [
+    ("0.2.2", [
+        "Lua scripts can make their own cheat menu (ime.menu) with toggles, inputs and buttons; "
+        "its values are kept across launches, and a script can run at app launch",
+        "Lua editor in the style of VS Code: suggestions with documentation, inline completion, "
+        "parameter hints, error and typo highlighting, quick fixes and a Problems list",
+        "GameGuardian functions that iMemEngn doesn't have are reported with their ime.* alternative, "
+        "and the editor rewrites gg.* to ime.*; new ime.pause / ime.resume",
+        "Pause the game from the Quick Bar and the Speed tab; the game pauses while the panel is open "
+        "and counts down before resuming",
+        "Free Orb placement, vertical Quick Bar, four-finger tap to unhide",
+        "New tools: Files & Libraries, App Cleaner and Device Spoof",
+        "Memory: a write test to find the source value; more search, freeze, viewer, table, touch and "
+        "location options",
+        "IL2CPP: save fields as chains that survive restarts, show array elements",
+        "Paste without iOS's \"Allow Paste\" prompt",
+        "arm64e build, so the tweak also loads into Apple's apps; Settings icon",
+        "The tweak is now two files, iMemEngn_Core.dylib and iMemEngn_UI.dylib",
+    ]),
     ("0.2.1", [
         "Fix: in landscape on iPad, the game no longer stops responding to "
         "touches while iMemEngn is loaded",
@@ -93,10 +111,10 @@ PACKAGES_META = {
     },
     "com.seitanmen.imemengn.roothide": {
         "features": IME_FEATURES,
-        "changelog": IME_CHANGELOG[:1] + [("0.2.0-1", [
+        "changelog": IME_CHANGELOG[:2] + [("0.2.0-1", [
             "Fix the install location: files now go to the roothide jbroot's "
             "Library folders, so the tweak and its settings load",
-        ])] + IME_CHANGELOG[1:],
+        ])] + IME_CHANGELOG[2:],
         "shots": IME_SHOTS, "note": IME_NOTE, "note_ja": IME_NOTE_JA,
         "icon": "assets/imemengn.png",
     },
