@@ -45,6 +45,18 @@ IME_FEATURES = [
     "English and Japanese UI",
 ]
 IME_CHANGELOG = [
+    ("0.2.3", [
+        "Files & Libraries: reach the app's files from a browser on the same Wi-Fi (off at every launch, "
+        "password, read-only until you allow writing or deleting)",
+        "Lua editor: variables are resolved per block and function, table members per variable, "
+        "goto labels are checked and suggested, and the script list picks up files added from outside",
+        "Memory Viewer: write a value or bytes at a row without leaving the viewer",
+        "Location: apps that record visits (CLVisit) get arrivals and departures at the fake position",
+        "ime.version / ime.versionInt; gg.VERSION and gg.VERSION_INT now give iMemEngn's version; "
+        "a script's ime.pause no longer ends a pause you made from the Quick Bar",
+        "Rootless: the package creates the Preferences folder that Settings writes to when the "
+        "bootstrap didn't, so the app selection reaches every app",
+    ]),
     ("0.2.2", [
         "Lua scripts can make their own cheat menu (ime.menu) with toggles, inputs and buttons; "
         "its values are kept across launches, and a script can run at app launch",
@@ -111,10 +123,10 @@ PACKAGES_META = {
     },
     "com.seitanmen.imemengn.roothide": {
         "features": IME_FEATURES,
-        "changelog": IME_CHANGELOG[:2] + [("0.2.0-1", [
+        "changelog": IME_CHANGELOG[:3] + [("0.2.0-1", [
             "Fix the install location: files now go to the roothide jbroot's "
             "Library folders, so the tweak and its settings load",
-        ])] + IME_CHANGELOG[2:],
+        ])] + IME_CHANGELOG[3:],
         "shots": IME_SHOTS, "note": IME_NOTE, "note_ja": IME_NOTE_JA,
         "icon": "assets/imemengn.png",
     },

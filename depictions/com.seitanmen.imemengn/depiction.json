@@ -66,7 +66,7 @@
         {
           "class": "DepictionTableTextView",
           "title": "Version",
-          "text": "0.2.2"
+          "text": "0.2.3"
         },
         {
           "class": "DepictionTableTextView",
@@ -85,6 +85,16 @@
       "class": "DepictionStackView",
       "tintColor": "#FFAA1F",
       "views": [
+        {
+          "class": "DepictionSubheaderView",
+          "title": "0.2.3",
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- Files & Libraries: reach the app's files from a browser on the same Wi-Fi (off at every launch, password, read-only until you allow writing or deleting)\n- Lua editor: variables are resolved per block and function, table members per variable, goto labels are checked and suggested, and the script list picks up files added from outside\n- Memory Viewer: write a value or bytes at a row without leaving the viewer\n- Location: apps that record visits (CLVisit) get arrivals and departures at the fake position\n- ime.version / ime.versionInt; gg.VERSION and gg.VERSION_INT now give iMemEngn's version; a script's ime.pause no longer ends a pause you made from the Quick Bar\n- Rootless: the package creates the Preferences folder that Settings writes to when the bootstrap didn't, so the app selection reaches every app",
+          "tintColor": "#FFAA1F"
+        },
         {
           "class": "DepictionSubheaderView",
           "title": "0.2.2",
