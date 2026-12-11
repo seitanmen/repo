@@ -1,6 +1,6 @@
 Package: com.seitanmen.imemengn.roothide
 Name: iMemEngn (roothide)
-Version: 0.2.3
+Version: 0.2.4
 Architecture: iphoneos-arm64e
 Section: Tweaks
 Depends: mobilesubstrate, preferenceloader
@@ -13,16 +13,16 @@ Homepage: https://seitanmen.github.io/repo/iMemEngn/
 Depiction: https://seitanmen.github.io/repo/depictions/com.seitanmen.imemengn.roothide/
 SileoDepiction: https://seitanmen.github.io/repo/depictions/com.seitanmen.imemengn.roothide/depiction.json
 Icon: https://seitanmen.github.io/repo/assets/imemengn.png
-Installed-Size: 7510
-Filename: debs/com.seitanmen.imemengn.roothide_0.2.3_iphoneos-arm64e.deb
-Size: 2627296
-MD5sum: cb003cdda4b0cb9c1b6dc83d8babacb6
-SHA1: 4a5d28a1271f70f0305d36437b20b8089cd18331
-SHA256: 7d492ae7180a0561e9520afe07b4726de297088a6ee96b43a459fcf77c83e0d6
+Installed-Size: 8349
+Filename: debs/com.seitanmen.imemengn.roothide_0.2.4_iphoneos-arm64e.deb
+Size: 2848168
+MD5sum: fc0cf1568738057548f8e20923f56bc2
+SHA1: fa62d598c7d7c8f9ff099a3b63142b40b8025ab7
+SHA256: 88b6a1e3446518dab0fabf8bd1edf91960b81ee5f32dfc8f16dfcea9c711c87e
 
 Package: com.seitanmen.imemengn
 Name: iMemEngn (rootful)
-Version: 0.2.3
+Version: 0.2.4
 Architecture: iphoneos-arm
 Section: Tweaks
 Depends: mobilesubstrate, preferenceloader
@@ -35,16 +35,16 @@ Homepage: https://seitanmen.github.io/repo/iMemEngn/
 Depiction: https://seitanmen.github.io/repo/depictions/com.seitanmen.imemengn/
 SileoDepiction: https://seitanmen.github.io/repo/depictions/com.seitanmen.imemengn/depiction.json
 Icon: https://seitanmen.github.io/repo/assets/imemengn.png
-Installed-Size: 7510
-Filename: debs/com.seitanmen.imemengn_0.2.3_iphoneos-arm.deb
-Size: 2627308
-MD5sum: 305f6e08b70f04691ed26b1172e1fe33
-SHA1: ca4af483acfacc1519b625ca89723bf9c71e649a
-SHA256: 0c49548d682d839b90368afabf1f819a9be49d5575fa21cb3a39cd49fd84b121
+Installed-Size: 8349
+Filename: debs/com.seitanmen.imemengn_0.2.4_iphoneos-arm.deb
+Size: 2848178
+MD5sum: e4524e3e5d9285c6387de88e2831c087
+SHA1: bc557a9c8368b3c46f8bd1f809f48f938e2c229f
+SHA256: 6acb3c05195a4cc5af7b52cc944a44e990dc07b68f49694095560750d229c990
 
 Package: com.seitanmen.imemengn
 Name: iMemEngn (rootless)
-Version: 0.2.3
+Version: 0.2.4
 Architecture: iphoneos-arm64
 Section: Tweaks
 Depends: mobilesubstrate, preferenceloader
@@ -57,9 +57,9 @@ Homepage: https://seitanmen.github.io/repo/iMemEngn/
 Depiction: https://seitanmen.github.io/repo/depictions/com.seitanmen.imemengn/
 SileoDepiction: https://seitanmen.github.io/repo/depictions/com.seitanmen.imemengn/depiction.json
 Icon: https://seitanmen.github.io/repo/assets/imemengn.png
-Installed-Size: 7510
-Filename: debs/com.seitanmen.imemengn_0.2.3_iphoneos-arm64.deb
-Size: 2627612
-MD5sum: 5829fcbc7666e6efb226a7bedf01a2ed
-SHA1: c72a64b3efab996bef76499e5450ad8e0f0459cf
-SHA256: ecd432199b8377e2d75d6c76332ce5c015f58f997ec44923156f59b5241a35d5
+Installed-Size: 8349
+Filename: debs/com.seitanmen.imemengn_0.2.4_iphoneos-arm64.deb
+Size: 2848464
+MD5sum: a4562069cf6c9396c3a606e6a70760be
+SHA1: e57bc41ba50804b9e09d2455f1a6c485f75dda43
+SHA256: c0ac060eb4ed951860bc6ca5866a26aef4eeeff08541720a56eb635025db8ba4

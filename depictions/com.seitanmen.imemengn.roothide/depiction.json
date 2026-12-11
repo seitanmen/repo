@@ -16,7 +16,7 @@
         },
         {
           "class": "DepictionMarkdownView",
-          "markdown": "- Memory search: exact / unknown / range / group, I8–F64, XOR (ObscuredInt-style), text and AoB\n- Pointer scanner, memory viewer, watchpoints (find what writes)\n- Cheat tables, offset patcher and ARM64 disassembler\n- IL2CPP class / field / method browser for Unity games\n- Game speed (Unity timeScale, display link, clock)\n- Touch record & playback\n- Lua scripts with a GameGuardian-compatible gg.* API, their own cheat menus, and an editor with suggestions and error checks\n- Location spoofing with routes, map HUD and joystick\n- English and Japanese UI",
+          "markdown": "- Memory search: exact / unknown / range / group, I8–F64, XOR (ObscuredInt-style), text and AoB\n- Pointer scanner, memory viewer, watchpoints (find what writes)\n- Cheat tables, offset patcher and ARM64 disassembler\n- IL2CPP class / field / method browser for Unity games\n- Game speed (Unity timeScale, display link, clock)\n- Touch record & playback\n- Lua scripts with a GameGuardian-compatible gg.* API, their own cheat menus, and an editor with suggestions and error checks\n- Location spoofing with routes, map HUD and joystick\n- English, Japanese, Simplified Chinese and Korean UI",
           "tintColor": "#FFAA1F"
         },
         {
@@ -66,7 +66,7 @@
         {
           "class": "DepictionTableTextView",
           "title": "Version",
-          "text": "0.2.3"
+          "text": "0.2.4"
         },
         {
           "class": "DepictionTableTextView",
@@ -85,6 +85,16 @@
       "class": "DepictionStackView",
       "tintColor": "#FFAA1F",
       "views": [
+        {
+          "class": "DepictionSubheaderView",
+          "title": "0.2.4",
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- Simplified Chinese and Korean: the panel, the Settings page and the browser file page\n- Settings › Language is now a menu: Automatic, English, 日本語, 简体中文, 한국어. Automatic takes the first supported language in your device's language order\n- Fix (Japanese): one Lua syntax error message showed the line number and the symbol swapped\n- Tools: the AoB note now says it searches the app's code when you pick a read-only range",
+          "tintColor": "#FFAA1F"
+        },
         {
           "class": "DepictionSubheaderView",
           "title": "0.2.3",

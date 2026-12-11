@@ -42,9 +42,16 @@ IME_FEATURES = [
     "Touch record & playback",
     "Lua scripts with a GameGuardian-compatible gg.* API, their own cheat menus, and an editor with suggestions and error checks",
     "Location spoofing with routes, map HUD and joystick",
-    "English and Japanese UI",
+    "English, Japanese, Simplified Chinese and Korean UI",
 ]
 IME_CHANGELOG = [
+    ("0.2.4", [
+        "Simplified Chinese and Korean: the panel, the Settings page and the browser file page",
+        "Settings › Language is now a menu: Automatic, English, 日本語, 简体中文, 한국어. Automatic takes the "
+        "first supported language in your device's language order",
+        "Fix (Japanese): one Lua syntax error message showed the line number and the symbol swapped",
+        "Tools: the AoB note now says it searches the app's code when you pick a read-only range",
+    ]),
     ("0.2.3", [
         "Files & Libraries: reach the app's files from a browser on the same Wi-Fi (off at every launch, "
         "password, read-only until you allow writing or deleting)",
@@ -123,10 +130,10 @@ PACKAGES_META = {
     },
     "com.seitanmen.imemengn.roothide": {
         "features": IME_FEATURES,
-        "changelog": IME_CHANGELOG[:3] + [("0.2.0-1", [
+        "changelog": IME_CHANGELOG[:4] + [("0.2.0-1", [
             "Fix the install location: files now go to the roothide jbroot's "
             "Library folders, so the tweak and its settings load",
-        ])] + IME_CHANGELOG[3:],
+        ])] + IME_CHANGELOG[4:],
         "shots": IME_SHOTS, "note": IME_NOTE, "note_ja": IME_NOTE_JA,
         "icon": "assets/imemengn.png",
     },
