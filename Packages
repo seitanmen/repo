@@ -15,10 +15,10 @@ SileoDepiction: https://seitanmen.github.io/repo/depictions/com.seitanmen.imemen
 Icon: https://seitanmen.github.io/repo/assets/imemengn.png
 Installed-Size: 8349
 Filename: debs/com.seitanmen.imemengn.roothide_0.2.4_iphoneos-arm64e.deb
-Size: 2848168
-MD5sum: fc0cf1568738057548f8e20923f56bc2
-SHA1: fa62d598c7d7c8f9ff099a3b63142b40b8025ab7
-SHA256: 88b6a1e3446518dab0fabf8bd1edf91960b81ee5f32dfc8f16dfcea9c711c87e
+Size: 2848348
+MD5sum: 2c2210995985b56d4ce32f59ba0a8931
+SHA1: cd92fe4cec4b155323638fb9475cfdf638c3730a
+SHA256: 17f587773fe07c87dc4d72162412d83b1d8c1d6f4bfa78fd83d46b91cf24fa12
 
 Package: com.seitanmen.imemengn
 Name: iMemEngn (rootful)
@@ -37,10 +37,10 @@ SileoDepiction: https://seitanmen.github.io/repo/depictions/com.seitanmen.imemen
 Icon: https://seitanmen.github.io/repo/assets/imemengn.png
 Installed-Size: 8349
 Filename: debs/com.seitanmen.imemengn_0.2.4_iphoneos-arm.deb
-Size: 2848178
-MD5sum: e4524e3e5d9285c6387de88e2831c087
-SHA1: bc557a9c8368b3c46f8bd1f809f48f938e2c229f
-SHA256: 6acb3c05195a4cc5af7b52cc944a44e990dc07b68f49694095560750d229c990
+Size: 2848344
+MD5sum: b99a85d83bcda72d6ff5bf5c75406d7d
+SHA1: 05d91f56b0626f43c8be156692ddbbf34f643948
+SHA256: 51ba39fae1f6e6dc26c56a64e0a4f6766e9e15b3db77f258d7702361145eb2c6
 
 Package: com.seitanmen.imemengn
 Name: iMemEngn (rootless)
@@ -59,7 +59,7 @@ SileoDepiction: https://seitanmen.github.io/repo/depictions/com.seitanmen.imemen
 Icon: https://seitanmen.github.io/repo/assets/imemengn.png
 Installed-Size: 8349
 Filename: debs/com.seitanmen.imemengn_0.2.4_iphoneos-arm64.deb
-Size: 2848464
-MD5sum: a4562069cf6c9396c3a606e6a70760be
-SHA1: e57bc41ba50804b9e09d2455f1a6c485f75dda43
-SHA256: c0ac060eb4ed951860bc6ca5866a26aef4eeeff08541720a56eb635025db8ba4
+Size: 2848640
+MD5sum: 762d3d03d23a54ea539676cf847452b0
+SHA1: e107e7b8aa79da9166fa59fe89985d5ac2038ed8
+SHA256: 72b6d0f61a84952df3803c248921bd37341e6702adfe806a261f64e26a530adb
