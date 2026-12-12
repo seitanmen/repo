@@ -45,6 +45,12 @@ IME_FEATURES = [
     "English, Japanese, Simplified Chinese and Korean UI",
 ]
 IME_CHANGELOG = [
+    ("0.2.5", [
+        "Watchpoints: opening the page no longer runs the environment check. It runs only after you tap "
+        "Check Environment (or + Add) and confirm. On iOS 27 the check made iOS close the app, so just "
+        "opening the page closed it",
+        "Korean: help sheets, notices and toasts no longer wrap in the middle of a word",
+    ]),
     ("0.2.4", [
         "Simplified Chinese and Korean: the panel, the Settings page and the browser file page",
         "Settings › Language is now a menu: Automatic, English, 日本語, 简体中文, 한국어. Automatic takes the "
@@ -130,10 +136,10 @@ PACKAGES_META = {
     },
     "com.seitanmen.imemengn.roothide": {
         "features": IME_FEATURES,
-        "changelog": IME_CHANGELOG[:4] + [("0.2.0-1", [
+        "changelog": IME_CHANGELOG[:5] + [("0.2.0-1", [
             "Fix the install location: files now go to the roothide jbroot's "
             "Library folders, so the tweak and its settings load",
-        ])] + IME_CHANGELOG[4:],
+        ])] + IME_CHANGELOG[5:],
         "shots": IME_SHOTS, "note": IME_NOTE, "note_ja": IME_NOTE_JA,
         "icon": "assets/imemengn.png",
     },

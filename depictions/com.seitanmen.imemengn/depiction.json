@@ -66,7 +66,7 @@
         {
           "class": "DepictionTableTextView",
           "title": "Version",
-          "text": "0.2.4"
+          "text": "0.2.5"
         },
         {
           "class": "DepictionTableTextView",
@@ -85,6 +85,16 @@
       "class": "DepictionStackView",
       "tintColor": "#FFAA1F",
       "views": [
+        {
+          "class": "DepictionSubheaderView",
+          "title": "0.2.5",
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- Watchpoints: opening the page no longer runs the environment check. It runs only after you tap Check Environment (or + Add) and confirm. On iOS 27 the check made iOS close the app, so just opening the page closed it\n- Korean: help sheets, notices and toasts no longer wrap in the middle of a word",
+          "tintColor": "#FFAA1F"
+        },
         {
           "class": "DepictionSubheaderView",
           "title": "0.2.4",
