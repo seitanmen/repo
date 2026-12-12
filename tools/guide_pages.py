@@ -9,7 +9,7 @@ import html
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-VERSION = "0.2.1"
+VERSION = "0.2.5"
 DEB = f"iMemEngn-{VERSION}-inject.deb"
 DYLIB = f"iMemEngn-{VERSION}.dylib"
 
