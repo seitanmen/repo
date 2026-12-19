@@ -93,6 +93,9 @@ a { color: var(--amber-ink); text-underline-offset: 0.18em; }
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   padding: 0 clamp(1rem, 5vw, 4.5rem);
+  /* The device that steps aside past the hero slides off to the side; clip it so the page never
+     scrolls sideways. clip, not hidden: it makes no scroll container, so the stage still pins. */
+  overflow-x: clip;
 }
 .steps { grid-column: 1; grid-row: 1; }
 .stage {
