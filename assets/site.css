@@ -10,11 +10,17 @@
   --rule: #C9CFD8;
   --nav: 3.6rem;
   --phone-h: min(72vh, 740px);
-  --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Helvetica Neue", sans-serif;
+  --font-ja: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Helvetica Neue", sans-serif;
+  --font: var(--font-ja);
   --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Hiragino Sans", "Noto Sans JP", "Helvetica Neue", sans-serif;
   --mono: ui-monospace, "SF Mono", Menlo, monospace;
+  --font-zh: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", "Noto Sans CJK SC", "Helvetica Neue", sans-serif;
+  --font-ko: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", "Noto Sans CJK KR", "Helvetica Neue", sans-serif;
   color-scheme: light;
 }
+/* Simplified Chinese and Korean pick their own CJK faces; Latin text stays in SF. */
+html:lang(zh-Hans) { --font: var(--font-zh); --font-display: var(--font-zh); }
+html:lang(ko) { --font: var(--font-ko); --font-display: var(--font-ko); }
 
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
@@ -27,6 +33,11 @@ body {
 }
 :lang(ja) body, html:lang(ja) { line-break: strict; }
 html:lang(ja) body { line-height: 1.75; }
+html:lang(zh-Hans) { line-break: strict; }
+html:lang(zh-Hans) body { line-height: 1.75; }
+html:lang(ko) body { line-height: 1.7; }
+/* Korean breaks at spaces, between words, not inside them. */
+html:lang(ko) body { word-break: keep-all; overflow-wrap: break-word; }
 img { display: block; max-width: 100%; }
 a { color: var(--amber-ink); text-underline-offset: 0.18em; }
 :focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; box-shadow: 0 0 0 5px var(--amber); border-radius: 6px; }
@@ -58,8 +69,13 @@ a { color: var(--amber-ink); text-underline-offset: 0.18em; }
 .lang button {
   font: inherit; font-size: .8125rem; border: 0; background: none; color: var(--slate);
   min-height: 32px; padding: .3rem .7rem; border-radius: 999px; cursor: pointer;
+  white-space: nowrap;
 }
 .lang button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+/* Each label in its own script's face, whatever the page language is. */
+.lang button:lang(ja) { font-family: var(--font-ja); }
+.lang button:lang(zh-Hans) { font-family: var(--font-zh); }
+.lang button:lang(ko) { font-family: var(--font-ko); }
 
 /* Buttons */
 .btn {
@@ -79,6 +95,9 @@ a { color: var(--amber-ink); text-underline-offset: 0.18em; }
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   padding: 0 clamp(1rem, 5vw, 4.5rem);
+  /* The device that steps aside past the hero slides off to the side; clip it so the page never
+     scrolls sideways. clip, not hidden: it makes no scroll container, so the stage still pins. */
+  overflow-x: clip;
 }
 .steps { grid-column: 1; grid-row: 1; }
 .stage {
@@ -102,15 +121,15 @@ h1 {
   font-weight: 750; line-height: 1.02; letter-spacing: -0.035em;
   text-wrap: balance;
 }
-html:lang(ja) h1 { letter-spacing: -0.01em; line-height: 1.15; font-size: clamp(2.3rem, 4.6vw, 4rem); }
-/* Japanese headings break only where <wbr> marks a phrase boundary. */
-html:lang(ja) h1, html:lang(ja) h2 { word-break: keep-all; overflow-wrap: anywhere; }
+html:lang(ja) h1, html:lang(zh-Hans) h1, html:lang(ko) h1 { letter-spacing: -0.01em; line-height: 1.15; font-size: clamp(2.3rem, 4.6vw, 4rem); }
+/* Japanese and Chinese headings break only where <wbr> marks a phrase boundary (Korean: at spaces). */
+html:lang(ja) h1, html:lang(ja) h2, html:lang(zh-Hans) h1, html:lang(zh-Hans) h2 { word-break: keep-all; overflow-wrap: anywhere; }
 html:lang(ja) p, html:lang(ja) li, html:lang(ja) dd, html:lang(ja) td { word-break: auto-phrase; }
 h2 {
   font-size: clamp(1.9rem, 3.1vw, 2.75rem);
   font-weight: 720; line-height: 1.08; letter-spacing: -0.028em; text-wrap: balance;
 }
-html:lang(ja) h2 { letter-spacing: 0; line-height: 1.25; }
+html:lang(ja) h2, html:lang(zh-Hans) h2, html:lang(ko) h2 { letter-spacing: 0; line-height: 1.25; }
 .step p { margin: 1.1rem 0 0; color: var(--slate); max-width: 30em; }
 .step .lead { font-size: 1.3rem; color: var(--ink); line-height: 1.5; }
 .fine { font-size: .875rem; color: var(--slate); }
@@ -128,9 +147,9 @@ html:lang(ja) h2 { letter-spacing: 0; line-height: 1.25; }
 .ways > div { display: grid; grid-template-columns: 8.5rem 1fr; gap: 1rem; padding-top: .7rem; border-top: 1px solid var(--rule); }
 .ways dt { font-weight: 650; color: var(--ink); }
 .ways dd { margin: 0; color: var(--slate); font-size: 1rem; line-height: 1.55; }
-html:lang(ja) .ways > div { grid-template-columns: 7rem 1fr; }
-/* "入獄環境<wbr>（脱獄不要）" breaks only at the <wbr>, into two lines. */
-html:lang(ja) .ways dt { word-break: keep-all; }
+html:lang(ja) .ways > div, html:lang(zh-Hans) .ways > div, html:lang(ko) .ways > div { grid-template-columns: 7rem 1fr; }
+/* "入獄環境<wbr>（脱獄不要）" breaks only at the <wbr>, into two lines; "未越狱设备" stays whole. */
+html:lang(ja) .ways dt, html:lang(zh-Hans) .ways dt { word-break: keep-all; }
 
 /* The readout: the value of the moment, huge and quiet behind the phone */
 .readout {
@@ -317,4 +336,11 @@ html:lang(ja) .ways dt { word-break: keep-all; }
 }
 @media (max-width: 420px) {
   .nav .btn-small { display: none; }
+  /* Four languages in one row: EN · 日本語 · 中文 · 한국어 needs about 350 px with these. */
+  .nav { gap: .75rem; }
+  .lang button { padding: .3rem .45rem; }
+}
+/* 320 px screens: the wordmark stays, the icon steps aside for the language switch. */
+@media (max-width: 359px) {
+  .brand img { display: none; }
 }
