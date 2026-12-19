@@ -10,7 +10,8 @@
   --rule: #C9CFD8;
   --nav: 3.6rem;
   --phone-h: min(72vh, 740px);
-  --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Helvetica Neue", sans-serif;
+  --font-ja: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Helvetica Neue", sans-serif;
+  --font: var(--font-ja);
   --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Hiragino Sans", "Noto Sans JP", "Helvetica Neue", sans-serif;
   --mono: ui-monospace, "SF Mono", Menlo, monospace;
   --font-zh: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", "Noto Sans CJK SC", "Helvetica Neue", sans-serif;
@@ -72,6 +73,7 @@ a { color: var(--amber-ink); text-underline-offset: 0.18em; }
 }
 .lang button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
 /* Each label in its own script's face, whatever the page language is. */
+.lang button:lang(ja) { font-family: var(--font-ja); }
 .lang button:lang(zh-Hans) { font-family: var(--font-zh); }
 .lang button:lang(ko) { font-family: var(--font-ko); }
 

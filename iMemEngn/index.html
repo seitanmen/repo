@@ -11,17 +11,21 @@
 <link rel="stylesheet" href="../assets/site.css">
 <script>
   // Pick the language before first paint, so the Japanese, Chinese and Korean styles apply at once:
-  // the saved choice, then the browser's. Traditional Chinese has no page yet and gets English.
+  // the visitor's own choice on the switch, then the browser's. Traditional Chinese has no page yet
+  // and gets English. The old "ime-lang" key also saved detected languages, so it is ignored.
   (function () {
     function pick(v) {
       v = String(v || "").toLowerCase();
       if (/^ja(-|$)/.test(v)) return "ja";
       if (/^ko(-|$)/.test(v)) return "ko";
-      if (/^zh(-|$)/.test(v)) return /-(hant|tw|hk|mo)(-|$)/.test(v) ? "en" : "zh-Hans";
+      if (/^zh(-|$)/.test(v)) {
+        if (/-hans(-|$)/.test(v)) return "zh-Hans"; // zh-Hans-HK etc.: the script wins over the region
+        return /-(hant|tw|hk|mo)(-|$)/.test(v) ? "en" : "zh-Hans";
+      }
       return v === "en" ? "en" : null;
     }
     var l = null;
-    try { l = pick(localStorage.getItem("ime-lang")); } catch (e) {}
+    try { l = pick(localStorage.getItem("ime-lang-choice")); } catch (e) {}
     document.documentElement.lang = l || pick(navigator.language) || "en";
   })();
 </script>

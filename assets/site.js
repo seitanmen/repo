@@ -93,7 +93,7 @@
     heroFine: "Beta 版。截图中的游戏是为测试 iMemEngn 而制作的演示游戏 iME Arena。",
     s1Title: "用屏幕上<wbr>看到的数值<wbr>搜索。",
     s1Body: "游戏中显示金币为 1,260。输入 1260 并搜索。iMemEngn 可在游戏内存中搜索 8～64 位整数、浮点数、文本、字节特征和经 XOR 加密的数值。",
-    s2Title: "继续游戏，<wbr>然后改善搜索。",
+    s2Title: "继续游戏，<wbr>再用\u2060“改善”<wbr>缩小结果。", // \u2060: no break before the quote
     s2Body: "第一次搜索会找到内存中所有的 1260。赢下一场战斗后，金币增加到 1,284。用新数值再次搜索，结果就缩小到 1 个。",
     s2bTitle: "只剩 1 个结果",
     s2bBody: "只剩下一个地址。结果每秒刷新两次，可以一边玩一边看着数值变化。",
@@ -103,7 +103,7 @@
     s3bBody: "关闭面板后，金币已经变成 50,000。",
     s4Title: "改变<wbr>游戏速度。",
     s4Body: "可在 0.25× 到 10× 之间调整游戏速度。在 Unity 游戏中，iMemEngn 会更改游戏的时间缩放（timeScale）。其他游戏则通过画面刷新时间或系统时钟来变速。",
-    s5Title: "查看 Unity 游戏<wbr>的内部。",
+    s5Title: "查看 Unity 游戏的内部。",
     s5Body: "IL2CPP 浏览器按类列出游戏的字段，显示每个字段的名称、类型和偏移，还能查找存活的实例。在本例中，gold 字段位于 PlayerData 的偏移 0x28 处。",
     s6Title: "更多<wbr>工具。",
     t1: "指针扫描（游戏重新启动后也能再次找到同一个数值）",
@@ -144,11 +144,11 @@
     langLabel: "语言",
     storyLabel: "iMemEngn 能做什么",
     docTitle: "iMemEngn — 在 iOS 游戏内运行的内存编辑器",
-    docDesc: "iMemEngn 是在 iOS 游戏内运行的内存编辑器。可以搜索、改善和修改数值，更改游戏速度，并浏览 Unity IL2CPP 的类。越狱设备支持 iOS 16 及更高版本；未越狱设备通过注入 IPA 使用，支持最新的 iOS 版本。",
+    docDesc: "iMemEngn 是在 iOS 游戏内运行的内存编辑器。可以搜索数值、缩小结果并修改，还能更改游戏速度、浏览 Unity IL2CPP 的类。越狱设备支持 iOS 16 及更高版本；未越狱设备通过注入 IPA 使用，支持最新的 iOS 版本。",
     "alt-01-game": "演示游戏 iME Arena，屏幕右边缘有 iMemEngn 按钮。玩家有 1,260 金币。",
     "alt-02-search": "内存标签页：数值栏中输入了 1260，并选择了 32 位整数。",
     "alt-03-results": "1260 的搜索结果。",
-    "alt-04-refined": "用 1284 改善后，只剩 1 个结果。",
+    "alt-04-refined": "用 1284 进行“改善”后，只剩 1 个结果。",
     "alt-05-edit": "正在修改 0x658c571d8 处的数值：已输入 50000，并有写入和冻结按钮。",
     "alt-06-after": "回到游戏，金币显示为 50,000。",
     "alt-07-speed": "变速标签页：0.25× 到 10× 的预设，以及 Unity、画面刷新、时钟三种方式。",
@@ -165,7 +165,7 @@
     heroLead: "iMemEngn은 게임 안에서 실행되는 메모리 에디터입니다. 게임을 떠나지 않고 값을 검색하고, 결과를 좁히고, 수정할 수 있습니다.",
     wayJbName: "탈옥 기기",
     wayJb: "iOS 16 이상. 이 저장소에서 설치합니다.",
-    wayIpaName: "탈옥하지 않은 기기",
+    wayIpaName: "비탈옥 기기",
     wayIpa: "최신 iOS 버전도 지원합니다. 게임의 IPA에 주입하며, 그 게임 안에서만 동작합니다.",
     heroFine: "베타 버전입니다. 스크린샷 속 게임은 iMemEngn 테스트용으로 만든 데모 게임 iME Arena입니다.",
     s1Title: "화면에 보이는 값으로 검색하세요.",
@@ -202,7 +202,7 @@
     stRootless: "rootless 탈옥(기본 빌드)",
     stRoothide: "roothide 탈옥",
     stRootful: "이전 iOS 버전용(아직 실기기에서 테스트하지 않음)",
-    ipaTitle: "탈옥하지 않은 기기",
+    ipaTitle: "비탈옥 기기",
     ipaReq: "최신 iOS 버전 지원",
     ipaBody: "원하는 서명 도구로 iMemEngn을 게임의 IPA에 주입한 다음 게임을 설치합니다. iMemEngn은 주입한 게임 안에서만 동작하며, 시스템 전체나 다른 앱에서는 동작하지 않습니다.",
     ipaCompat: "최신 iOS 버전을 지원합니다(앱과 주입 방식에 따라 제한이 있을 수 있음).",
@@ -222,14 +222,14 @@
     storyLabel: "iMemEngn으로 할 수 있는 일",
     docTitle: "iMemEngn — iOS 게임 안에서 실행되는 메모리 에디터",
     docDesc: "iMemEngn은 iOS 게임 안에서 실행되는 메모리 에디터입니다. 값을 검색하고 재검색하여 수정하고, 게임 속도를 바꾸고, Unity IL2CPP 클래스를 살펴볼 수 있습니다. 탈옥 기기는 iOS 16 이상을 지원하며, 탈옥하지 않은 기기에서도 IPA 주입으로 최신 iOS 버전을 지원합니다.",
-    "alt-01-game": "데모 게임 iME Arena. 화면 오른쪽 끝에 iMemEngn 버튼이 있습니다. 골드는 1,260입니다.",
+    "alt-01-game": "데모 게임 iME Arena. 화면 오른쪽 끝에 iMemEngn 버튼, 보유 골드는 1,260.",
     "alt-02-search": "메모리 탭. 값 입력란에 1260을 입력하고 32비트 정수를 선택한 화면.",
     "alt-03-results": "1260의 검색 결과.",
-    "alt-04-refined": "1284로 재검색하면 결과가 1개 남습니다.",
-    "alt-05-edit": "0x658c571d8의 값을 수정하는 중. 50000을 입력했고, 쓰기 및 고정 버튼이 있습니다.",
-    "alt-06-after": "게임으로 돌아오면 골드가 50,000으로 표시됩니다.",
+    "alt-04-refined": "1284로 재검색한 뒤 하나만 남은 결과.",
+    "alt-05-edit": "0x658c571d8의 값을 수정하는 화면. 입력한 50000과 쓰기, 고정 버튼.",
+    "alt-06-after": "게임으로 돌아온 화면. 골드는 50,000.",
     "alt-07-speed": "속도 탭. 0.25×부터 10×까지의 프리셋과 Unity, 화면 갱신, 시계 방식.",
-    "alt-09-il2cpp": "IL2CPP 도구에서 Arena.PlayerData의 필드를 표시. gold는 오프셋 0x28에 있습니다.",
+    "alt-09-il2cpp": "IL2CPP 도구에 표시된 Arena.PlayerData의 필드. gold의 오프셋은 0x28.",
     "alt-08-tools": "도구 탭: 치트 테이블, 메모리 뷰어, 오프셋 패처, 감시점, 디스어셈블러, IL2CPP, Lua 스크립트, 위치.",
   };
 
@@ -286,10 +286,13 @@
   }
 
   // The string for a key in the current language, or undefined for English.
-  const tr = (key) => (DICTS[lang] || {})[key];
+  const hasOwn = Object.hasOwn || ((o, k) => Object.prototype.hasOwnProperty.call(o, k)); // Safari < 15.4
+  const tr = (key) => (hasOwn(DICTS, lang) ? DICTS[lang][key] : undefined);
+  const copyStatus = document.getElementById("copy-status");
 
-  function setLang(next) {
-    lang = DICTS[next] ? next : "en";
+  // save: only a tap on the switch is remembered; the detected language is not.
+  function setLang(next, save) {
+    lang = hasOwn(DICTS, next) ? next : "en";
     root.lang = lang;
     for (const n of nodes) setText(n, tr(n.dataset.i18n) || english.get(n));
     altNodes = altNodes || [...document.querySelectorAll("[data-i18n-alt]")].map((n) => [n, n.alt]);
@@ -300,7 +303,10 @@
     for (const b of document.querySelectorAll("[data-lang]")) {
       b.setAttribute("aria-pressed", String(b.dataset.lang === lang));
     }
-    try { localStorage.setItem("ime-lang", lang); } catch (_) { /* private mode */ }
+    copyStatus.textContent = ""; // a copy message in the old language would linger
+    if (save) {
+      try { localStorage.setItem("ime-lang-choice", lang); } catch (_) { /* private mode */ }
+    }
   }
 
   function activate(step) {
@@ -358,27 +364,26 @@
   });
 
   for (const b of document.querySelectorAll("[data-lang]")) {
-    b.addEventListener("click", () => setLang(b.dataset.lang));
+    b.addEventListener("click", () => setLang(b.dataset.lang, true));
   }
   // The inline script in <head> already picked the language (saved choice, then the browser's).
   setLang(root.lang);
 
   const copy = document.getElementById("copy");
-  const status = document.getElementById("copy-status");
   copy.addEventListener("click", async () => {
     const source = document.getElementById("source-url");
     try {
       await navigator.clipboard.writeText(source.textContent.trim());
       const done = tr("copied") || "Copied";
       copy.textContent = done;
-      status.textContent = done;
-      setTimeout(() => { copy.textContent = tr("copy") || english.get(copy); status.textContent = ""; }, 1800);
+      copyStatus.textContent = done;
+      setTimeout(() => { copy.textContent = tr("copy") || english.get(copy); copyStatus.textContent = ""; }, 1800);
     } catch (_) {
       // Clipboard blocked: select the URL so a long press or Cmd-C copies it.
       const range = document.createRange();
       range.selectNodeContents(source);
       const sel = getSelection(); sel.removeAllRanges(); sel.addRange(range);
-      status.textContent = tr("copyFailed") || "Could not copy. Press and hold the URL to copy it.";
+      copyStatus.textContent = tr("copyFailed") || "Could not copy. Press and hold the URL to copy it.";
     }
   });
 })();
