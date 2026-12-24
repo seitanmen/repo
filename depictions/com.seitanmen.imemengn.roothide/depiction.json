@@ -2,7 +2,7 @@
   "minVersion": "0.1",
   "class": "DepictionTabView",
   "tintColor": "#FFAA1F",
-  "headerImage": "https://seitanmen.github.io/repo/assets/header.png",
+  "headerImage": "https://seitanmen.github.io/repo/assets/header.png?v=2",
   "tabs": [
     {
       "tabname": "Details",

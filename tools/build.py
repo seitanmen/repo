@@ -2,7 +2,10 @@
 """Rebuild the apt index for this repo from the .deb files in debs/.
 
 Writes Packages (+ .gz/.bz2/.xz/.zst), Release, the Sileo/HTML
-depictions and the package list (list/index.html). The root
+depictions, the package list (list/index.html) and the two files the
+app reads when the user asks for them: iMemEngn/update.json (latest
+version) and iMemEngn/tables/index.json (the shared tables in
+iMemEngn/tables/, see its README.md). The root
 index.html redirects to the hand-written iMemEngn page (iMemEngn/index.html); both are left alone. Run from anywhere:
 
     python3 tools/build.py
@@ -18,11 +21,14 @@ import html
 import io
 import json
 import lzma
+import math
+import re
 import shutil
 import subprocess
 import sys
 import tarfile
-from datetime import datetime, timezone
+import unicodedata
+from datetime import date, datetime, timezone
 from email.utils import format_datetime
 from pathlib import Path
 
@@ -347,7 +353,7 @@ def sileo_depiction(pkg_id, versions, meta):
         "minVersion": "0.1",
         "class": "DepictionTabView",
         "tintColor": TINT,
-        "headerImage": BASE_URL + "assets/header.png",
+        "headerImage": BASE_URL + "assets/header.png?v=2",
         "tabs": [
             {"tabname": "Details", "class": "DepictionStackView",
              "tintColor": TINT, "views": details},
@@ -355,6 +361,199 @@ def sileo_depiction(pkg_id, versions, meta):
              "tintColor": TINT, "views": changes},
         ],
     }
+
+
+APP_ID = "com.seitanmen.imemengn"
+TABLES = "iMemEngn/tables"
+# What the app's import accepts (tweak/core/IMETable.m, IMETable.h).
+TABLE_FORMAT = "imemengn-table"
+TABLE_VERSION = 1
+MAX_TABLE_BYTES = 16 << 20
+MAX_SCRIPT_BYTES = 512 * 1024
+MAX_ENTRIES = 1000
+MAX_NAME = 200
+MAX_NOTE = 2000
+# What the app's readers accept (tweak/ui/IMETableCatalog.m, IMEUpdateCheck.m). It skips a row it can't
+# read, and refuses the whole list, or update.json, when that isn't right.
+MAX_NOTE_LINES = 20
+MAX_PART = 200  # a bundle id, a slug
+MAX_TABLES = 2000
+MAX_INDEX_BYTES = 1 << 20
+APP_VERSION = r"(?=.{1,32}$)[0-9]{1,9}(\.[0-9]{1,9}){0,5}(-[0-9]{1,9})?"
+META_KEYS = {"app", "author", "note", "updated"}
+
+
+def update_info(groups):
+    """iMemEngn/update.json: the newest version here and what changed in it."""
+    if APP_ID not in groups:
+        sys.exit(f"no {APP_ID} in debs/, needed for iMemEngn/update.json")
+    latest = groups[APP_ID][0]["Version"]
+    if not re.fullmatch(APP_VERSION, latest):
+        sys.exit(f"{APP_ID} {latest}: the app can't read this version (numbers and dots, then maybe -revision)")
+    notes = dict(IME_CHANGELOG).get(latest)
+    if not notes:
+        sys.exit(f"add {latest} to IME_CHANGELOG in tools/build.py")
+    return {"format": "iMemEngn.update", "version": 1,
+            "latest": latest, "notes": notes}
+
+
+def refuse(path, reason):
+    sys.exit(f"{path.relative_to(ROOT)}: {reason}")
+
+
+def read_object(path):
+    """The JSON object in a file, and the file's bytes."""
+    if path.is_symlink() or not path.is_file():
+        refuse(path, "not a regular file")
+    if path.stat().st_size > MAX_TABLE_BYTES:
+        refuse(path, "over 16 MB")
+    blob = path.read_bytes()
+
+    # What Python reads and the app doesn't, or reads as something else (of two equal keys it takes the first, Python the last).
+    def constant(name):  # NaN / Infinity
+        raise ValueError(f"{name} is not JSON")
+
+    def number(kind):
+        def parse(text):
+            if math.isinf(float(text)):
+                raise ValueError("a number is too large")
+            return kind(text)
+        return parse
+
+    def pairs(items):
+        seen = set()
+        for key, _ in items:
+            if key in seen:
+                raise ValueError(f"the key {key!a} is there twice")
+            seen.add(key)
+        return dict(items)
+    try:
+        value = json.loads(blob.decode("utf-8"), parse_constant=constant, parse_float=number(float),
+                           parse_int=number(int), object_pairs_hook=pairs)
+        json.dumps(value, ensure_ascii=False).encode("utf-8")  # fails on half a surrogate pair ("\ud800")
+    except (ValueError, RecursionError) as err:
+        refuse(path, f"not valid JSON ({err})")
+    if not isinstance(value, dict):
+        refuse(path, "not a JSON object")
+    return value, blob
+
+
+def shown(text):
+    """What the app leaves of a line: no control, format or unassigned characters."""
+    return "".join(ch for ch in text if unicodedata.category(ch) not in ("Cc", "Cf", "Cn")).strip()
+
+
+def text_field(path, obj, key, limit, lines=False):
+    """A string that is safe to list: no control or text-direction characters."""
+    value = obj.get(key, "")
+    if not isinstance(value, str):
+        refuse(path, f'"{key}" is not text')
+    value = value.strip()
+    if len(value.encode("utf-16-le", "surrogatepass")) // 2 > limit:  # counted as the app does
+        refuse(path, f'"{key}" is over {limit} characters')
+    for ch in value:
+        if (unicodedata.category(ch) in ("Cc", "Cs", "Zl", "Zp") and not (lines and ch == "\n")
+                or unicodedata.bidirectional(ch) in ("LRE", "RLE", "LRO", "RLO", "PDF", "LRI", "RLI", "FSI", "PDI")):
+            refuse(path, f'"{key}" has the character U+{ord(ch):04X}')
+    if sum(1 for line in value.split("\n") if shown(line)) > MAX_NOTE_LINES:
+        refuse(path, f'"{key}" has over {MAX_NOTE_LINES} lines')
+    return value
+
+
+def updated_day(path, value, pattern):
+    """The YYYY-MM-DD that a date starts with. Never today: a rebuild must give the same bytes."""
+    if isinstance(value, str) and re.fullmatch(pattern, value):
+        try:
+            return date.fromisoformat(value[:10]).isoformat()
+        except ValueError:
+            pass
+    refuse(path, '"updated" is not a date')
+
+
+def catalog_entry(path):
+    table, blob = read_object(path)
+    if table.get("format") != TABLE_FORMAT:
+        refuse(path, "not an iMemEngn table (wrong format)")
+    if type(table.get("version")) is not int or table["version"] != TABLE_VERSION:
+        refuse(path, f"not table version {TABLE_VERSION}")
+    if table.get("bundleID") != path.parent.name:
+        refuse(path, f'made for {table.get("bundleID")!r}, not for its folder {path.parent.name}')
+    entries = table.get("entries")
+    if not isinstance(entries, list) or len(entries) > MAX_ENTRIES:
+        refuse(path, f'"entries" is not a list of up to {MAX_ENTRIES}')
+    script = table.get("script")
+    if script is None:
+        script = ""
+    if not isinstance(script, str) or len(script.encode("utf-8", "surrogatepass")) > MAX_SCRIPT_BYTES:
+        refuse(path, "the script is not text of up to 512 KB")
+    name = text_field(path, table, "name", MAX_NAME)
+    if not shown(name):
+        refuse(path, "the table has no name")
+
+    meta_path, meta = path.with_name(path.stem + ".meta.json"), {}
+    if meta_path.exists() or meta_path.is_symlink():
+        meta, _ = read_object(meta_path)
+        unknown = sorted(set(meta) - META_KEYS)
+        if unknown:
+            refuse(meta_path, f"unknown key {unknown[0]!r}")
+    if "updated" in meta:
+        updated = updated_day(meta_path, meta["updated"], r"[0-9]{4}-[0-9]{2}-[0-9]{2}")
+    else:
+        updated = updated_day(path, table.get("updated"), r"[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z")
+    return {
+        "name": name,
+        "bundle": path.parent.name,
+        "app": text_field(meta_path, meta, "app", MAX_NAME),
+        "appVersion": text_field(path, table, "appVersion", MAX_NAME),
+        "entries": len(entries),
+        "script": bool(script),
+        "author": text_field(meta_path, meta, "author", MAX_NAME),
+        "note": text_field(meta_path, meta, "note", MAX_NOTE, lines=True),
+        "file": f"{path.parent.name}/{path.name}",
+        "size": len(blob),
+        "sha256": hashlib.sha256(blob).hexdigest(),
+        "updated": updated,
+    }
+
+
+def table_catalog():
+    """iMemEngn/tables/index.json. Anything unexpected in the folder stops the build, so nothing sent in is skipped unseen."""
+    tables, top = [], ROOT / TABLES
+    for folder in sorted(top.iterdir()) if top.is_dir() else []:
+        if folder.name in ("README.md", "index.json", ".DS_Store"):
+            continue
+        if folder.is_symlink() or not folder.is_dir() or not re.fullmatch(r"(?!\.+$)[A-Za-z0-9.-]+", folder.name):
+            refuse(folder, "bad path (tables are <bundle id>/<slug>.json)")
+        if len(folder.name) > MAX_PART:
+            refuse(folder, f"the bundle id is over {MAX_PART} characters")
+        for path in sorted(folder.iterdir()):
+            if path.name == ".DS_Store":
+                continue
+            m = re.fullmatch(r"([a-z0-9-]+)(\.meta)?\.json", path.name)
+            if not m:
+                refuse(path, "bad path (the file name is a-z, 0-9 and - then .json or .meta.json)")
+            if len(m[1]) > MAX_PART:
+                refuse(path, f"the slug is over {MAX_PART} characters")
+            if not m[2]:
+                tables.append(catalog_entry(path))
+            elif not path.with_name(m[1] + ".json").exists():
+                refuse(path, f"no {m[1]}.json beside it")
+    catalog = {"format": "iMemEngn.catalog", "version": 1, "tables": tables}
+    if len(tables) > MAX_TABLES:
+        sys.exit(f"{TABLES}/index.json: {len(tables)} tables, the app reads {MAX_TABLES}")
+    size = len(json_text(catalog).encode())
+    if size > MAX_INDEX_BYTES:
+        sys.exit(f"{TABLES}/index.json: {size} bytes, the app reads {MAX_INDEX_BYTES}; shorten the longest notes")
+    return catalog
+
+
+def json_text(value):
+    return json.dumps(value, ensure_ascii=False, indent=2) + "\n"
+
+
+def write_json(path, value):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json_text(value))
 
 
 PAGE_CSS = """
@@ -390,7 +589,7 @@ footer{color:var(--dim);font-size:13px;margin-top:40px}
 """
 
 
-def page(title, body, depth):
+def page(title, body, depth, icon="assets/favicon-32.png", touch="assets/apple-touch-icon.png"):
     up = "../" * depth
     return f"""<!DOCTYPE html>
 <html lang="en">
@@ -398,7 +597,8 @@ def page(title, body, depth):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{html.escape(title)}</title>
-<link rel="icon" href="{up}CydiaIcon.png">
+<link rel="icon" type="image/png" href="{up}{icon}">
+<link rel="apple-touch-icon" href="{up}{touch}">
 <style>{PAGE_CSS}</style>
 </head>
 <body><main>
@@ -427,7 +627,7 @@ def html_depiction(pkg_id, versions, meta):
                        for p in text.split("\n\n"))
 
     body = f"""
-<div class="hero"><img src="../../{meta['icon']}" alt="">
+<div class="hero"><img src="../../{meta['icon']}?v=2" alt="">
 <div><h1>{e(latest['Name'].split(' (')[0])}</h1>
 <p class="sub">{e(latest['Description'])}</p></div></div>
 <div class="shots">{shots}</div>
@@ -454,11 +654,11 @@ def landing(groups):
             name = name.split(" (")[0]  # one row covers rootful + rootless
         rows.append(
             f'<div class="card"><a class="pkg" href="../depictions/{e(pkg_id)}/">'
-            f'<img src="../{icon}" alt=""><div><b>{e(name)}</b>'
+            f'<img src="../{icon}?v=2" alt=""><div><b>{e(name)}</b>'
             f'<span>{e(v["Version"])} · {e(archs)}</span></div></a></div>')
     url = BASE_URL
     body = f"""
-<div class="hero"><img src="../CydiaIcon.png" alt="">
+<div class="hero"><img src="../CydiaIcon.png?v=2" alt="">
 <div><h1>{e(REPO_NAME)}</h1>
 <p class="sub">Tweaks for jailbroken iOS · 脱獄 iOS 向け tweak</p></div></div>
 <div class="btns">
@@ -470,7 +670,7 @@ def landing(groups):
 <h2>Packages</h2>
 {''.join(rows)}
 """
-    return page(REPO_NAME + " packages", body, 1)
+    return page(REPO_NAME + " packages", body, 1, "CydiaIcon.png?v=2", "CydiaIcon.png?v=2")   # the repo's own icon
 
 
 def main():
@@ -492,23 +692,26 @@ def main():
         versions.sort(key=lambda v: version_key(v["Version"]), reverse=True)
     # Newest first within each package, so clients and depictions agree on the latest version.
 
+    # Before anything is written: a refused table leaves the site as it was.
+    update, catalog = update_info(groups), table_catalog()
+
     raw = "\n".join(format_stanza(i) for vs in groups.values() for i in vs).encode()
     write_release(write_compressed(raw))
 
     for pkg_id, versions in groups.items():
         meta = PACKAGES_META[pkg_id]
         out = ROOT / "depictions" / pkg_id
-        out.mkdir(parents=True, exist_ok=True)
-        (out / "depiction.json").write_text(json.dumps(
-            sileo_depiction(pkg_id, versions, meta),
-            ensure_ascii=False, indent=2) + "\n")
+        write_json(out / "depiction.json", sileo_depiction(pkg_id, versions, meta))
         (out / "index.html").write_text(html_depiction(pkg_id, versions, meta))
-    # index.html at the root (a redirect) and iMemEngn/ are hand-written (not generated).
+    write_json(ROOT / "iMemEngn" / "update.json", update)
+    write_json(ROOT / TABLES / "index.json", catalog)
+    # index.html at the root (a redirect) and iMemEngn/'s pages are hand-written (not generated).
     (ROOT / "list").mkdir(exist_ok=True)
     (ROOT / "list" / "index.html").write_text(landing(groups))
     (ROOT / ".nojekyll").write_text("")
     for info in infos:
         print(f"{info['Package']} {info['Version']} {info['Architecture']}")
+    print(f"{len(catalog['tables'])} shared tables")
 
 
 if __name__ == "__main__":

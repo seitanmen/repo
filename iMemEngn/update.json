@@ -1,0 +1,9 @@
+{
+  "format": "iMemEngn.update",
+  "version": 1,
+  "latest": "0.2.5",
+  "notes": [
+    "Watchpoints: opening the page no longer runs the environment check. It runs only after you tap Check Environment (or + Add) and confirm. On iOS 27 the check made iOS close the app, so just opening the page closed it",
+    "Korean: help sheets, notices and toasts no longer wrap in the middle of a word"
+  ]
+}
